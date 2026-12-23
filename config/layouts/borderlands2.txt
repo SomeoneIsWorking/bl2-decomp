@@ -89,3 +89,25 @@ struct GearboxDialogEventData;
 GearboxDialogEventData.talk = 0x54; // the GearboxDialogAct_Talk being spoken, 0 for none
 GearboxDialogEventData.voice = 0x68; // size:0x8 the sound's playing handle: its component, its id
 GearboxDialogEventData.talkEnd = 0x70; // world seconds at which the line counts as over, once its sound has ended
+
+// Who speaks: a component's owner, and each kind of owner's GearboxDialogNameTag.
+struct ActorComponent;
+ActorComponent.owner = 0x50;
+
+struct WillowPawn;
+WillowPawn.currentNameTag = 0x1010;
+
+struct GearboxDialogActor;
+GearboxDialogActor.currentNameTag = 0x1B8;
+
+struct WillowDialogEchoActor;
+WillowDialogEchoActor.nameTag = 0x18C; // a voice over the ECHO
+
+struct WillowInteractiveObject;
+WillowInteractiveObject.currentNameTag = 0x39C;
+
+struct Pawn;
+Pawn.movementSpeedModifier = 0x310; // multiplies GroundSpeed
+
+struct WillowScrollingList;
+WillowScrollingList.indexToEventId = 0x90; // size:0xC an array: each row's number, in the order shown

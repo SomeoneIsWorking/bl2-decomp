@@ -13,6 +13,9 @@ A page is a `WillowScrollingListDataProvider...Options` object. `Populate(TheLis
 
 - `AddProfileSettingListItem` asks the profile for the value first: a slider's by `GetProfileSettingValueInt`, a
   spinner's by `GetProfileSettingValueId`. A slider's change goes to `SetProfileSettingValueInt(EventID, value)`.
+- A list tells its page of a change from `OnSliderValueChange` or `OnSpinnerValueChange(EntryIndex, NewChoiceIndex,
+  NewChoiceValue)`, `IndexToEventId[EntryIndex]` being the row's number; both go through `UObject_RunFunction`. The page drops a
+  spinner's change when the profile knows no such setting.
 - A caption that starts with `$` names a line of the localization files; any other text shows as it is.
 - The controller page, on Windows: 2, 154, 155, 156 (invert), 102 and 103 (`ControllerSensitivityX` and `Y`, 1 to 10),
   113 (aim assist), 128 (per-shot rumble), then the button presets.

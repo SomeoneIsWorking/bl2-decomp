@@ -56,5 +56,9 @@ stops him until the player comes near, and hangs its next step on the end of wha
   So stopping the sound alone (`AkPlayingHandle_stop`) is a line's ordinary end, come early.
 - `GearboxDialogComponent_StopTalking` is what script calls to silence someone; it ends the line without activating its
   outputs, so what follows the line does not come.
+- `WillowPawn.CurrentNameTag` and its like on the other speakers say who it is: `DialogName_Claptrap`,
+  `DialogName_Claptrap_Echo` over the ECHO.
+- `Pawn.MovementSpeedModifier` multiplies `GroundSpeed` (his is 450) and nothing resets it on the way; his
+  `CustomTimeDilation` does not change how fast he goes.
 - A faster `WorldInfo.TimeDilation` (offset 0x328) speeds up his walk, the doors and the scenes, but not the voices: at 4 he
   goes from his door to his house in 5 s for 19 s, and then talks as long as ever.
