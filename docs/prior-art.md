@@ -42,5 +42,5 @@ As of 2026-10-28: a decompilation or symbol map of any BL2 build; a reimplementa
 boot's DLC step waits on. PhysX 3.4, 4.x and 5.x are BSD-3 (`NVIDIA-Omniverse/PhysX`,
 `NVIDIAGameWorks/PhysX`); 2.8.x is not open source.
 
-No Epic, NVIDIA or Audiokinetic source is used here: a name comes from the game's own files or
-is our own description of what the code does. The pattern names above are unrealsdk's.
+This repository holds no Epic, NVIDIA or Audiokinetic source code. [Our names](our-names.md) says
+where names come from. The pattern names above are unrealsdk's.
