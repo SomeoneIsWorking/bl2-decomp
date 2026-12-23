@@ -224,6 +224,10 @@ field's frame at +0x08 and its sizes at +0x40. The exe accepts null for the shap
   the byte at +0x1c is set. Three more (`0x00b1ead0`, `0x00b1ecc0`, `0x00b1fce0`) are not read.
 - **Units**: with the types and flags above the result is an acceleration on fluids, and is divided by the
   density on cloth and on bodies (`FUN_101362d0`).
+- **Cloth in Windshear Waste is out of every field's reach.** All ten cloths seen (banners and pennants) have the mask
+  `800 0 4 0`; the character's fields have `2 0 80 0` and the level's eight fields near them `2 0 0 0`. Under the
+  scene's filter (OR, OR, SWAP_AND) none of these pairs passes, though each field's cloth type says it acts on cloth.
+  Read 2026-12-23 from the descriptors; retail's own response was not compared.
 - **Bodies**: a dynamic body, not a kinematic one, is pushed when its centre of mass is inside the field and one of
   its shapes passes the group and mask test; the push wakes it. The radial kernel also has a torque (+0x14).
 
