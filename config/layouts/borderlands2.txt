@@ -61,3 +61,22 @@ RadialForceFieldKernel.radius = 0x10;
 RadialForceFieldKernel.torque = 0x14;
 RadialForceFieldKernel.fade = 0x18; // one over the radius
 RadialForceFieldKernel.fades = 0x1C; // whether it weakens towards the radius
+
+// A Matinee scene, from the properties' own offsets in a running game.
+struct Engine;
+Engine.gamePlayers = 0x48C; // size:0xC an array of LocalPlayer
+
+struct LocalPlayer;
+LocalPlayer.actor = 0x40; // its PlayerController
+
+struct PlayerController;
+PlayerController.cinematicFlags = 0x678; // bCinematicMode is 0x20000
+PlayerController.controllingDirTrackInst = 0x69C; // the camera track that holds the player's view, 0 for none
+
+struct SeqAct_Interp;
+SeqAct_Interp.position = 0x130; // seconds
+SeqAct_Interp.flags = 0x138; // bIsSkippable is 0x2000, bFireEventsWhenJumpToLastFrame 0x20000
+SeqAct_Interp.interpData = 0x148;
+
+struct InterpData;
+InterpData.interpLength = 0x58; // seconds
