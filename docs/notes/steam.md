@@ -67,6 +67,13 @@ Caches every interface once, each null-checked:
   (`0x00480aaf`, `0x004869dc`).
 - `SteamAPI_WriteMiniDump` / `SteamAPI_SetMiniDumpComment` in the crash handler (`0x00f3506e`).
 
+## Push-to-talk (`FUN_00ecd4e0`)
+
+T in a level starts it. It empties what `ISteamUser::GetAvailableVoice` (16 kHz) reports through `GetVoice`, calls
+`StartVoiceRecording` and `ISteamFriends::SetInGameVoiceSpeaking(id, true)`, and asks `GetAvailableVoice`
+again. On 1 (voice not initialised) it stops the recording and clears the speaking state; on anything else
+it marks itself recording (`+0x08`).
+
 ## DLC enumeration (`FUN_00ec15d0`)
 
 The body of `FSteamworksReadDownloadableContentAsync`. Run on a worker (`FUN_00ec6950` queues it on
