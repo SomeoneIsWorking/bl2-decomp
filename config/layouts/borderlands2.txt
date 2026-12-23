@@ -19,6 +19,14 @@ struct AActor;
 AActor.location = 0x60; // size:0xC
 AActor.rotation = 0x6C; // size:0xC pitch, yaw, roll, 65536 to a turn
 
+struct PlayerInput;
+PlayerInput.mouseX = 0x108;
+PlayerInput.mouseY = 0x10C;
+
+struct WillowPlayerInput;
+WillowPlayerInput.controllerSensitivityX = 0x2A0;
+WillowPlayerInput.controllerSensitivityY = 0x2A4;
+
 struct NameEntry;
 NameEntry.text = 0x10;
 

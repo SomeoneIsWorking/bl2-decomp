@@ -74,6 +74,13 @@ T in a level starts it. It empties what `ISteamUser::GetAvailableVoice` (16 kHz)
 again. On 1 (voice not initialised) it stops the recording and clears the speaking state; on anything else
 it marks itself recording (`+0x08`).
 
+## Chat and the block list
+
+`TextChatGFxMovie.AddChatMessage` asks `UOnlineSubsystemSteamworks.NetIdIsBlockedForLocalUser` before it shows a line, and
+that calls `UserBlockList_Contains` on `g_UserBlockList` with no null check. The list is made when SHiFT signs in
+(`0x00da4bc8`), so a chat line before that is a null read at `0x00665283`. The console puts `say ` before every line
+(`g_ConsoleSayPrefix`), so a console command is a chat line too.
+
 ## DLC enumeration (`FUN_00ec15d0`)
 
 The body of `FSteamworksReadDownloadableContentAsync`. Run on a worker (`FUN_00ec6950` queues it on
