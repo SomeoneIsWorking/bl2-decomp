@@ -30,7 +30,7 @@ WillowProfileSettings`). Confirmed against the game's behaviour:
 The script calls `WillowSaveGameManager` natives: `BeginGetNumCrossTitleSaveGames` (native
 `FUN_0125ff60` -> `FUN_011bba50`) counts the list from vtable `+0x178`, `FUN_011c0430`
 (`GetCrossTitleSaveGameList`), which finds `Save*.sav` under `../../SaveData` and
-`../../Binaries/SaveData` through GFileManager's FindFiles (vtable `+0x34`, paths made absolute
+`../../Binaries/SaveData` through g_FileManager's FindFiles (vtable `+0x34`, paths made absolute
 through `+0x54`); the count lands in `DAT_01ace750[controller]`. No registry or Steam call is made
 on this path. `FUN_00413ce0` also builds a `My Games\Borderlands Game of the Year` folder name beside
 the game's own home directory.

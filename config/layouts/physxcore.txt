@@ -5,6 +5,10 @@
 struct NxObject;
 NxObject.userData = 0x4;
 
+// Convex and triangle meshes and height fields.
+struct NxMesh;
+NxMesh.references = 0x4;
+
 struct NxSceneDesc;
 NxSceneDesc.gravity = 0x0;
 NxSceneDesc.userNotify = 0xC;
@@ -60,8 +64,30 @@ NxShapeDesc.skinWidth = 0x4C;
 NxShapeDesc.userData = 0x50;
 NxShapeDesc.name = 0x54;
 NxShapeDesc.groupsMask = 0x58;
-// The shape's own fields follow the common ones.
-NxShapeDesc.ownFields = 0x6C;
+
+struct NxPlaneShapeDesc;
+NxPlaneShapeDesc.normal = 0x6C;
+NxPlaneShapeDesc.distance = 0x78;
+
+struct NxBoxShapeDesc;
+NxBoxShapeDesc.dimensions = 0x6C;
+
+struct NxSphereShapeDesc;
+NxSphereShapeDesc.radius = 0x6C;
+
+struct NxCapsuleShapeDesc;
+NxCapsuleShapeDesc.radius = 0x6C;
+NxCapsuleShapeDesc.height = 0x70;
+
+// The convex and triangle mesh kinds alike.
+struct NxMeshShapeDesc;
+NxMeshShapeDesc.mesh = 0x6C;
+
+struct NxHeightFieldShapeDesc;
+NxHeightFieldShapeDesc.heightField = 0x6C;
+NxHeightFieldShapeDesc.scale = 0x70; // height, row, column
+NxHeightFieldShapeDesc.materialHighBits = 0x7C; // size:0x2
+NxHeightFieldShapeDesc.holeMaterial = 0x7E; // size:0x2
 
 struct NxWheelShapeDesc;
 NxWheelShapeDesc.radius = 0x6C;
@@ -139,7 +165,8 @@ NxForceFieldDesc.userData = 0x84;
 struct NxForceFieldShapeDesc;
 NxForceFieldShapeDesc.type = 0x4; // a ShapeType
 NxForceFieldShapeDesc.pose = 0x8; // in the field's frame
-NxForceFieldShapeDesc.ownFields = 0x40;
+NxForceFieldShapeDesc.size = 0x40; // three extents of a box, or a radius
+NxForceFieldShapeDesc.capsuleHeight = 0x44;
 
 struct NxFluidDesc;
 NxFluidDesc.maxParticles = 0x40;
@@ -245,3 +272,423 @@ NxContactPair.normalForce = 0xC;
 NxContactPair.frictionForce = 0x18;
 NxContactPair.deleted = 0x24;
 NxContactPair.bytes = 0x28;
+
+// Interface vtables, by slot. PhysXCore reports most names itself (tools/re/nx_slots.py); the rest follow the
+// 2.8 interfaces and the shape of the exe's calls. A kind of shape or joint also has the common slots of NxShape
+// or NxJoint. Only slots the exe calls or the port answers are listed.
+
+struct NxActor_vt;
+NxActor_vt.getScene = 0x4;
+NxActor_vt.setName = 0xC;
+NxActor_vt.getName = 0x10;
+NxActor_vt.setGlobalPose = 0x14;
+NxActor_vt.setGlobalPosition = 0x18;
+NxActor_vt.setGlobalOrientation = 0x1C;
+NxActor_vt.setGlobalOrientationQuat = 0x20;
+NxActor_vt.getGlobalPose = 0x24;
+NxActor_vt.getGlobalPosition = 0x28;
+NxActor_vt.getGlobalOrientation = 0x2C;
+NxActor_vt.getGlobalOrientationQuat = 0x30;
+NxActor_vt.moveGlobalPose = 0x34;
+NxActor_vt.moveGlobalPosition = 0x38;
+NxActor_vt.moveGlobalOrientation = 0x3C;
+NxActor_vt.moveGlobalOrientationQuat = 0x40;
+NxActor_vt.createShape = 0x44;
+NxActor_vt.releaseShape = 0x48;
+NxActor_vt.getNbShapes = 0x4C;
+NxActor_vt.getShapes = 0x50;
+NxActor_vt.setGroup = 0x54;
+NxActor_vt.getGroup = 0x58;
+NxActor_vt.setDominanceGroup = 0x5C;
+NxActor_vt.getDominanceGroup = 0x60;
+NxActor_vt.raiseActorFlag = 0x64;
+NxActor_vt.clearActorFlag = 0x68;
+NxActor_vt.readActorFlag = 0x6C;
+NxActor_vt.resetUserActorPairFiltering = 0x70;
+NxActor_vt.isDynamic = 0x74;
+NxActor_vt.setCMassOffsetLocalPose = 0x78;
+NxActor_vt.setCMassOffsetLocalPosition = 0x7C;
+NxActor_vt.setCMassOffsetLocalOrientation = 0x80;
+NxActor_vt.setCMassOffsetGlobalPose = 0x84;
+NxActor_vt.setCMassOffsetGlobalPosition = 0x88;
+NxActor_vt.setCMassOffsetGlobalOrientation = 0x8C;
+NxActor_vt.getCMassLocalPose = 0x9C;
+NxActor_vt.getCMassLocalPosition = 0xA0;
+NxActor_vt.getCMassLocalOrientation = 0xA4;
+NxActor_vt.getCMassGlobalPose = 0xA8;
+NxActor_vt.getCMassGlobalPosition = 0xAC;
+NxActor_vt.getCMassGlobalOrientation = 0xB0;
+NxActor_vt.setMass = 0xB4;
+NxActor_vt.getMass = 0xB8;
+NxActor_vt.setMassSpaceInertiaTensor = 0xBC;
+NxActor_vt.getMassSpaceInertiaTensor = 0xC0;
+NxActor_vt.getGlobalInertiaTensor = 0xC4;
+NxActor_vt.getGlobalInertiaTensorInverse = 0xC8;
+NxActor_vt.updateMassFromShapes = 0xCC;
+NxActor_vt.setLinearDamping = 0xD0;
+NxActor_vt.getLinearDamping = 0xD4;
+NxActor_vt.setAngularDamping = 0xD8;
+NxActor_vt.getAngularDamping = 0xDC;
+NxActor_vt.setLinearVelocity = 0xE0;
+NxActor_vt.setAngularVelocity = 0xE4;
+NxActor_vt.getLinearVelocity = 0xE8;
+NxActor_vt.getAngularVelocity = 0xEC;
+NxActor_vt.setMaxAngularVelocity = 0xF0;
+NxActor_vt.getMaxAngularVelocity = 0xF4;
+NxActor_vt.setCCDMotionThreshold = 0xF8;
+NxActor_vt.getCCDMotionThreshold = 0xFC;
+NxActor_vt.setLinearMomentum = 0x100;
+NxActor_vt.setAngularMomentum = 0x104;
+NxActor_vt.getLinearMomentum = 0x108;
+NxActor_vt.getAngularMomentum = 0x10C;
+NxActor_vt.addForceAtPos = 0x110;
+NxActor_vt.addForceAtLocalPos = 0x114;
+NxActor_vt.addLocalForceAtPos = 0x118;
+NxActor_vt.addLocalForceAtLocalPos = 0x11C;
+NxActor_vt.addForce = 0x120;
+NxActor_vt.addLocalForce = 0x124;
+NxActor_vt.addTorque = 0x128;
+NxActor_vt.addLocalTorque = 0x12C;
+NxActor_vt.computeKineticEnergy = 0x130;
+NxActor_vt.getPointVelocity = 0x134;
+NxActor_vt.getLocalPointVelocity = 0x138;
+NxActor_vt.isGroupSleeping = 0x13C;
+NxActor_vt.isSleeping = 0x140;
+NxActor_vt.getSleepLinearVelocity = 0x144;
+NxActor_vt.setSleepLinearVelocity = 0x148;
+NxActor_vt.getSleepAngularVelocity = 0x14C;
+NxActor_vt.setSleepAngularVelocity = 0x150;
+NxActor_vt.getSleepEnergyThreshold = 0x154;
+NxActor_vt.setSleepEnergyThreshold = 0x158;
+NxActor_vt.wakeUp = 0x15C;
+NxActor_vt.putToSleep = 0x160;
+NxActor_vt.raiseBodyFlag = 0x164;
+NxActor_vt.clearBodyFlag = 0x168;
+NxActor_vt.readBodyFlag = 0x16C;
+NxActor_vt.setSolverIterationCount = 0x174;
+NxActor_vt.getSolverIterationCount = 0x178;
+NxActor_vt.getContactReportThreshold = 0x17C;
+NxActor_vt.setContactReportThreshold = 0x180;
+NxActor_vt.getContactReportFlags = 0x184;
+NxActor_vt.setContactReportFlags = 0x188;
+NxActor_vt.getCompartment = 0x190;
+NxActor_vt.getForceFieldMaterial = 0x194;
+NxActor_vt.setForceFieldMaterial = 0x198;
+
+struct NxBoxShape_vt;
+NxBoxShape_vt.setDimensions = 0x9C;
+NxBoxShape_vt.getDimensions = 0xA0;
+
+struct NxCapsuleShape_vt;
+NxCapsuleShape_vt.setDimensions = 0x9C;
+NxCapsuleShape_vt.setRadius = 0xA0;
+NxCapsuleShape_vt.getRadius = 0xA4;
+NxCapsuleShape_vt.setHeight = 0xA8;
+NxCapsuleShape_vt.getHeight = 0xAC;
+
+struct NxCloth_vt;
+NxCloth_vt.getClothMesh = 0x8;
+NxCloth_vt.setBendingStiffness = 0xC;
+NxCloth_vt.getBendingStiffness = 0x10;
+NxCloth_vt.setStretchingStiffness = 0x14;
+NxCloth_vt.getStretchingStiffness = 0x18;
+NxCloth_vt.setHardStretchLimitationFactor = 0x1C;
+NxCloth_vt.getHardStretchLimitationFactor = 0x20;
+NxCloth_vt.setDampingCoefficient = 0x24;
+NxCloth_vt.getDampingCoefficient = 0x28;
+NxCloth_vt.setFriction = 0x2C;
+NxCloth_vt.getFriction = 0x30;
+NxCloth_vt.setPressure = 0x34;
+NxCloth_vt.getPressure = 0x38;
+NxCloth_vt.setTearFactor = 0x3C;
+NxCloth_vt.getTearFactor = 0x40;
+NxCloth_vt.setAttachmentTearFactor = 0x44;
+NxCloth_vt.getAttachmentTearFactor = 0x48;
+NxCloth_vt.setThickness = 0x4C;
+NxCloth_vt.getThickness = 0x50;
+NxCloth_vt.setSelfCollisionThickness = 0x54;
+NxCloth_vt.getSelfCollisionThickness = 0x58;
+NxCloth_vt.getDensity = 0x5C;
+NxCloth_vt.getSolverIterations = 0x64;
+NxCloth_vt.getHierarchicalSolverIterations = 0x68;
+NxCloth_vt.setSolverIterations = 0x6C;
+NxCloth_vt.setHierarchicalSolverIterations = 0x70;
+NxCloth_vt.getWorldBounds = 0x74;
+NxCloth_vt.attachToShape = 0x78;
+NxCloth_vt.attachToCollidingShapes = 0x7C;
+NxCloth_vt.detachFromShape = 0x80;
+NxCloth_vt.attachVertexToShape = 0x84;
+NxCloth_vt.attachVertexToGlobalPosition = 0x88;
+NxCloth_vt.freeVertex = 0x8C;
+NxCloth_vt.tearVertex = 0xA4;
+NxCloth_vt.raycast = 0xA8;
+NxCloth_vt.setGroup = 0xAC;
+NxCloth_vt.getGroup = 0xB0;
+NxCloth_vt.setGroupsMask = 0xB4;
+NxCloth_vt.setMeshData = 0xBC;
+NxCloth_vt.setValidBounds = 0xCC;
+NxCloth_vt.getValidBounds = 0xD0;
+NxCloth_vt.setPosition = 0xD4;
+NxCloth_vt.setPositions = 0xD8;
+NxCloth_vt.getPosition = 0xDC;
+NxCloth_vt.getPositions = 0xE0;
+NxCloth_vt.setVelocity = 0xE4;
+NxCloth_vt.setVelocities = 0xE8;
+NxCloth_vt.getVelocity = 0xEC;
+NxCloth_vt.getVelocities = 0xF0;
+NxCloth_vt.setConstrainPositions = 0xF4;
+NxCloth_vt.setConstrainNormals = 0xF8;
+NxCloth_vt.setConstrainCoefficients = 0xFC;
+NxCloth_vt.getNumberOfParticles = 0x100;
+NxCloth_vt.setCollisionResponseCoefficient = 0x11C;
+NxCloth_vt.getCollisionResponseCoefficient = 0x120;
+NxCloth_vt.setAttachmentResponseCoefficient = 0x124;
+NxCloth_vt.getAttachmentResponseCoefficient = 0x128;
+NxCloth_vt.setFromFluidResponseCoefficient = 0x12C;
+NxCloth_vt.getFromFluidResponseCoefficient = 0x130;
+NxCloth_vt.setToFluidResponseCoefficient = 0x134;
+NxCloth_vt.getToFluidResponseCoefficient = 0x138;
+NxCloth_vt.setCompressionLimit = 0x13C;
+NxCloth_vt.getCompressionLimit = 0x140;
+NxCloth_vt.setCompressionStiffness = 0x144;
+NxCloth_vt.getCompressionStiffness = 0x148;
+NxCloth_vt.setExternalAcceleration = 0x14C;
+NxCloth_vt.getExternalAcceleration = 0x150;
+NxCloth_vt.setMinAdhereVelocity = 0x154;
+NxCloth_vt.getMinAdhereVelocity = 0x158;
+NxCloth_vt.setWindAcceleration = 0x15C;
+NxCloth_vt.getWindAcceleration = 0x160;
+NxCloth_vt.isSleeping = 0x164;
+NxCloth_vt.getSleepLinearVelocity = 0x168;
+NxCloth_vt.setSleepLinearVelocity = 0x16C;
+NxCloth_vt.wakeUp = 0x170;
+NxCloth_vt.putToSleep = 0x174;
+NxCloth_vt.setFlags = 0x178;
+NxCloth_vt.getFlags = 0x17C;
+NxCloth_vt.setName = 0x180;
+NxCloth_vt.addForceAtVertex = 0x184;
+NxCloth_vt.addForceAtPos = 0x188;
+NxCloth_vt.addDirectedForceAtPos = 0x18C;
+NxCloth_vt.getScene = 0x194;
+
+struct NxClothMesh_vt;
+NxClothMesh_vt.saveToDesc = 0x4;
+
+struct NxCompartment_vt;
+NxCompartment_vt.getType = 0x0;
+NxCompartment_vt.getDeviceCode = 0x4;
+NxCompartment_vt.setTiming = 0x18;
+NxCompartment_vt.checkResults = 0x20;
+NxCompartment_vt.fetchResults = 0x24;
+NxCompartment_vt.setFlags = 0x2C;
+
+struct NxConvexMesh_vt;
+NxConvexMesh_vt.getCount = 0x8;
+NxConvexMesh_vt.getFormat = 0xC;
+NxConvexMesh_vt.getBase = 0x10;
+NxConvexMesh_vt.getStride = 0x14;
+NxConvexMesh_vt.getReferenceCount = 0x1C;
+
+struct NxConvexShape_vt;
+NxConvexShape_vt.getConvexMesh = 0xA0;
+
+struct NxD6Joint_vt;
+NxD6Joint_vt.loadFromDesc = 0x64;
+NxD6Joint_vt.saveToDesc = 0x68;
+NxD6Joint_vt.setDrivePosition = 0x6C;
+NxD6Joint_vt.setDriveOrientation = 0x70;
+NxD6Joint_vt.setDriveLinearVelocity = 0x74;
+NxD6Joint_vt.setDriveAngularVelocity = 0x78;
+
+struct NxFluid_vt;
+NxFluid_vt.addParticles = 0x14;
+NxFluid_vt.removeAllParticles = 0x18;
+NxFluid_vt.updateParticles = 0x44;
+NxFluid_vt.getScene = 0xE8;
+
+struct NxForceField_vt;
+NxForceField_vt.setPose = 0xC;
+NxForceField_vt.getForceFieldKernel = 0x1C;
+NxForceField_vt.getIncludeShapeGroup = 0x20;
+NxForceField_vt.setGroupsMask = 0x44;
+NxForceField_vt.getScene = 0x84;
+
+struct NxForceFieldLinearKernel_vt;
+NxForceFieldLinearKernel_vt.getType = 0xC;
+NxForceFieldLinearKernel_vt.setConstant = 0x20;
+NxForceFieldLinearKernel_vt.setPositionMultiplier = 0x28;
+NxForceFieldLinearKernel_vt.setVelocityMultiplier = 0x30;
+NxForceFieldLinearKernel_vt.setPositionTarget = 0x38;
+NxForceFieldLinearKernel_vt.setVelocityTarget = 0x40;
+NxForceFieldLinearKernel_vt.setFalloffLinear = 0x48;
+NxForceFieldLinearKernel_vt.setFalloffQuadratic = 0x50;
+NxForceFieldLinearKernel_vt.setNoise = 0x58;
+NxForceFieldLinearKernel_vt.setTorusRadius = 0x60;
+
+struct NxForceFieldShapeGroup_vt;
+NxForceFieldShapeGroup_vt.createShape = 0x4;
+NxForceFieldShapeGroup_vt.getForceField = 0x18;
+
+struct NxHeightField_vt;
+NxHeightField_vt.getNbRows = 0xC;
+NxHeightField_vt.getNbColumns = 0x10;
+NxHeightField_vt.getSampleStride = 0x18;
+NxHeightField_vt.getCells = 0x30;
+
+struct NxHeightFieldShape_vt;
+NxHeightFieldShape_vt.getHeightField = 0xA0;
+NxHeightFieldShape_vt.getHeightScale = 0xA4;
+NxHeightFieldShape_vt.getRowScale = 0xA8;
+NxHeightFieldShape_vt.getColumnScale = 0xAC;
+
+struct NxJoint_vt;
+NxJoint_vt.getActors = 0x4;
+NxJoint_vt.getGlobalAnchor = 0x10;
+NxJoint_vt.getGlobalAxis = 0x14;
+NxJoint_vt.getState = 0x18;
+NxJoint_vt.setBreakable = 0x1C;
+NxJoint_vt.getBreakable = 0x20;
+NxJoint_vt.getType = 0x50;
+NxJoint_vt.is = 0x54;
+NxJoint_vt.setName = 0x58;
+NxJoint_vt.getName = 0x5C;
+NxJoint_vt.getScene = 0x60;
+
+struct NxMaterial_vt;
+NxMaterial_vt.getMaterialIndex = 0x4;
+NxMaterial_vt.getScene = 0x10;
+NxMaterial_vt.setDynamicFriction = 0x14;
+NxMaterial_vt.getDynamicFriction = 0x18;
+NxMaterial_vt.setStaticFriction = 0x1C;
+NxMaterial_vt.getStaticFriction = 0x20;
+NxMaterial_vt.setRestitution = 0x24;
+NxMaterial_vt.getRestitution = 0x28;
+NxMaterial_vt.setDynamicFrictionV = 0x2C;
+NxMaterial_vt.setStaticFrictionV = 0x34;
+NxMaterial_vt.setDirOfAnisotropy = 0x3C;
+NxMaterial_vt.setFlags = 0x44;
+NxMaterial_vt.getFlags = 0x48;
+NxMaterial_vt.setFrictionCombineMode = 0x4C;
+NxMaterial_vt.getFrictionCombineMode = 0x50;
+NxMaterial_vt.setRestitutionCombineMode = 0x54;
+NxMaterial_vt.getRestitutionCombineMode = 0x58;
+
+struct NxPhysicsSDK_vt;
+NxPhysicsSDK_vt.setParameter = 0x8;
+NxPhysicsSDK_vt.getParameter = 0xC;
+NxPhysicsSDK_vt.createScene = 0x10;
+NxPhysicsSDK_vt.releaseScene = 0x14;
+NxPhysicsSDK_vt.getNbScenes = 0x18;
+NxPhysicsSDK_vt.getScene = 0x1C;
+NxPhysicsSDK_vt.createTriangleMesh = 0x20;
+NxPhysicsSDK_vt.releaseTriangleMesh = 0x24;
+NxPhysicsSDK_vt.createHeightField = 0x2C;
+NxPhysicsSDK_vt.releaseHeightField = 0x30;
+NxPhysicsSDK_vt.createConvexMesh = 0x48;
+NxPhysicsSDK_vt.releaseConvexMesh = 0x4C;
+NxPhysicsSDK_vt.createClothMesh = 0x54;
+NxPhysicsSDK_vt.releaseClothMesh = 0x58;
+NxPhysicsSDK_vt.createSoftBodyMesh = 0x64;
+NxPhysicsSDK_vt.releaseSoftBodyMesh = 0x68;
+NxPhysicsSDK_vt.getFoundationSDK = 0x88;
+
+struct NxScene_vt;
+NxScene_vt.setGravity = 0x14;
+NxScene_vt.getGravity = 0x18;
+NxScene_vt.createActor = 0x1C;
+NxScene_vt.releaseActor = 0x20;
+NxScene_vt.createJoint = 0x24;
+NxScene_vt.releaseJoint = 0x28;
+NxScene_vt.createSpringAndDamperEffector = 0x2C;
+NxScene_vt.createForceField = 0x38;
+NxScene_vt.releaseForceField = 0x3C;
+NxScene_vt.getNbForceFields = 0x40;
+NxScene_vt.createForceFieldLinearKernel = 0x48;
+NxScene_vt.releaseForceFieldLinearKernel = 0x4C;
+NxScene_vt.createMaterial = 0x90;
+NxScene_vt.releaseMaterial = 0x94;
+NxScene_vt.createCompartment = 0x98;
+NxScene_vt.setActorPairFlags = 0xA4;
+NxScene_vt.getActorPairFlags = 0xA8;
+NxScene_vt.setGroupCollisionFlag = 0xBC;
+NxScene_vt.getGroupCollisionFlag = 0xC0;
+NxScene_vt.setActorGroupPairFlags = 0xCC;
+NxScene_vt.getActorGroupPairFlags = 0xD0;
+NxScene_vt.setFilterOps = 0xDC;
+NxScene_vt.setFilterBool = 0xE0;
+NxScene_vt.setFilterConstant0 = 0xE4;
+NxScene_vt.setFilterConstant1 = 0xE8;
+NxScene_vt.getNbActors = 0xFC;
+NxScene_vt.getActors = 0x100;
+NxScene_vt.getHighestMaterialIndex = 0x13C;
+NxScene_vt.getMaterialFromIndex = 0x140;
+NxScene_vt.flushStream = 0x144;
+NxScene_vt.setTiming = 0x148;
+NxScene_vt.getTiming = 0x14C;
+NxScene_vt.setUserNotify = 0x16C;
+NxScene_vt.getUserNotify = 0x170;
+NxScene_vt.setUserContactReport = 0x19C;
+NxScene_vt.getUserContactReport = 0x1A0;
+NxScene_vt.createFluid = 0x1FC;
+NxScene_vt.releaseFluid = 0x200;
+NxScene_vt.getNbFluids = 0x204;
+NxScene_vt.createCloth = 0x210;
+NxScene_vt.releaseCloth = 0x214;
+NxScene_vt.getNbCloths = 0x218;
+NxScene_vt.createSoftBody = 0x220;
+NxScene_vt.getNbSoftBodies = 0x228;
+NxScene_vt.isWritable = 0x230;
+NxScene_vt.simulate = 0x234;
+NxScene_vt.checkResults = 0x238;
+NxScene_vt.fetchResults = 0x23C;
+
+struct NxShape_vt;
+NxShape_vt.getActor = 0x4;
+NxShape_vt.setGroup = 0x8;
+NxShape_vt.getGroup = 0xC;
+NxShape_vt.getWorldBounds = 0x10;
+NxShape_vt.setFlag = 0x14;
+NxShape_vt.getFlag = 0x18;
+NxShape_vt.setLocalPose = 0x1C;
+NxShape_vt.setLocalPosition = 0x20;
+NxShape_vt.setLocalOrientation = 0x24;
+NxShape_vt.getLocalPose = 0x28;
+NxShape_vt.getLocalPosition = 0x2C;
+NxShape_vt.getLocalOrientation = 0x30;
+NxShape_vt.setGlobalPose = 0x34;
+NxShape_vt.setGlobalPosition = 0x38;
+NxShape_vt.setGlobalOrientation = 0x3C;
+NxShape_vt.getGlobalPose = 0x40;
+NxShape_vt.getGlobalPosition = 0x44;
+NxShape_vt.getGlobalOrientation = 0x48;
+NxShape_vt.setMaterial = 0x4C;
+NxShape_vt.getMaterial = 0x50;
+NxShape_vt.setSkinWidth = 0x54;
+NxShape_vt.getSkinWidth = 0x58;
+NxShape_vt.getType = 0x5C;
+NxShape_vt.setCCDSkeleton = 0x60;
+NxShape_vt.getCCDSkeleton = 0x64;
+NxShape_vt.is = 0x68;
+NxShape_vt.setName = 0x70;
+NxShape_vt.getName = 0x74;
+NxShape_vt.setGroupsMask = 0x8C;
+NxShape_vt.getGroupsMask = 0x90;
+
+struct NxSphereShape_vt;
+NxSphereShape_vt.setRadius = 0x9C;
+NxSphereShape_vt.getRadius = 0xA0;
+
+struct NxTriangleMesh_vt;
+NxTriangleMesh_vt.getCount = 0x8;
+NxTriangleMesh_vt.getBase = 0x10;
+NxTriangleMesh_vt.getStride = 0x14;
+NxTriangleMesh_vt.getReferenceCount = 0x40;
+
+struct NxTriangleMeshShape_vt;
+NxTriangleMeshShape_vt.getTriangleMesh = 0xA0;
+
+struct NxUserContactReport_vt;
+NxUserContactReport_vt.onContactNotify = 0x0;
+
+struct NxUserNotify_vt;
+NxUserNotify_vt.onJointBreak = 0x0;

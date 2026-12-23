@@ -12,7 +12,8 @@ Facts about this repository; the working rules are the global instructions and t
   `func` (an entry), `label` (inside code) or untyped (data), named for the guest concept
   (`FullScreenMovie_Play`, `g_PhysicsSdk`), not the port file that uses it; the port bumps this
   submodule in the change that uses it.
-- A structure offset goes into `config/layouts/<image>.txt` (`struct X;`, then `X.field = 0xOFF;`).
+- A structure offset goes into `config/layouts/<image>.txt` (`struct X;`, then `X.field = 0xOFF;`); an
+  interface's vtable is `struct X_vt;` with a field per slot.
 - Names come from the game's own files (strings, RTTI, script), from the public projects in
   `docs/prior-art.md`, or are our own description. No engine or middleware source is consulted.
 - `tools/re/ghidra_scripts/Bl2Query.java` answers questions over a local Ghidra project of the exe

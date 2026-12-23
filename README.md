@@ -38,7 +38,7 @@ refuses an image that differs.
 |---|---|
 | `config/images.toml` | the images: file, size, SHA-256, image base, sections, symbol file |
 | `config/symbols/<image>.txt` | the symbol map, splat `symbol_addrs` format (`name = 0xADDR; // type:func`) |
-| `config/layouts/<image>.txt` | structure field offsets |
+| `config/layouts/<image>.txt` | structure field offsets and interface vtable slots |
 | `docs/notes/` | how the game works: engine anchors, imports, movies, files, audio, Steam, DLC at boot, profile, PhysX |
 | `docs/re-frontier.md` | the ordered RE evidence chain (`re_frontier.py` from re-harness) |
 | `docs/prior-art.md` | other work on this build, licences and what we take |

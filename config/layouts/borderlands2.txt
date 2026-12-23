@@ -15,6 +15,10 @@ UStruct.children = 0x4C;
 struct UFunction;
 UFunction.parmsSize = 0x9E; // size:0x2
 
+struct AActor;
+AActor.location = 0x60; // size:0xC
+AActor.rotation = 0x6C; // size:0xC pitch, yaw, roll, 65536 to a turn
+
 struct NameEntry;
 NameEntry.text = 0x10;
 
