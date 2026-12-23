@@ -22,14 +22,14 @@ refuses an image that differs.
 <!-- progress:begin -->
 | image | functions | matched | named in the symbol map | described by a note |
 |---|---|---|---|---|
-| `Borderlands2.exe` | 108969 | 0 | 109 (0.10 %), 0.45 % of code | 154 (0.14 %), 0.87 % of code |
+| `Borderlands2.exe` | 108969 | 0 | 119 (0.11 %), 0.54 % of code | 155 (0.14 %), 0.88 % of code |
 | `PhysXCore.dll` | 5506 | 0 | 1 (0.02 %), 0.17 % of code | 1 (0.02 %), 0.17 % of code |
 | `PhysXCooking.dll` | 869 | 0 | 0 (0.00 %), 0.00 % of code | 0 (0.00 %), 0.00 % of code |
 | `PhysXExtensions.dll` | 518 | 0 | 0 (0.00 %), 0.00 % of code | 0 (0.00 %), 0.00 % of code |
 | `PhysXLoader.dll` | 247 | 0 | 0 (0.00 %), 0.00 % of code | 0 (0.00 %), 0.00 % of code |
 | `bink2w32.dll` | 431 | 0 | 3 (0.70 %), 0.28 % of code | 3 (0.70 %), 0.28 % of code |
 | `steam_api.dll` | 461 | 0 | 0 (0.00 %), 0.00 % of code | 0 (0.00 %), 0.00 % of code |
-| all | 117001 | 0 | 113 (0.10 %), 0.40 % of code | 158 (0.14 %), 0.76 % of code |
+| all | 117001 | 0 | 123 (0.11 %), 0.48 % of code | 159 (0.14 %), 0.76 % of code |
 <!-- progress:end -->
 
 ## Layout
@@ -39,7 +39,7 @@ refuses an image that differs.
 | `config/images.toml` | the images: file, size, SHA-256, image base, sections, symbol file |
 | `config/symbols/<image>.txt` | the symbol map, splat `symbol_addrs` format (`name = 0xADDR; // type:func`) |
 | `config/layouts/<image>.txt` | structure field offsets and interface vtable slots |
-| `docs/notes/` | how the game works: engine anchors, imports, movies, files, audio, Steam, DLC at boot, profile, PhysX |
+| `docs/notes/` | how the game works: engine anchors, imports, movies, files, audio, Steam, DLC at boot, profile, the options menu, PhysX |
 | `docs/re-frontier.md` | the ordered RE evidence chain (`re_frontier.py` from re-harness) |
 | `docs/prior-art.md` | other work on this build, licences and what we take |
 | `docs/our-names.md` | addresses the port names differently |

@@ -15,6 +15,27 @@ UStruct.children = 0x4C;
 struct UFunction;
 UFunction.parametersSize = 0x9E; // size:0x2
 
+// What a native function called from script gets: who called, and the caller's variables.
+struct ScriptFrame;
+ScriptFrame.function = 0x10;
+ScriptFrame.object = 0x14;
+ScriptFrame.locals = 0x1C; // the parameters first, in order
+
+struct WillowSystemSettings;
+WillowSystemSettings.systemOptions = 0x3C; // size:0xC an array of SystemOption
+WillowSystemSettings.supportedResolutions = 0x48; // size:0xC an array of width, height
+WillowSystemSettings.queuedResolution = 0x54; // -1 when none is waiting for the player's yes
+
+struct SystemOption;
+SystemOption.name = 0x0; // size:0x8
+SystemOption.valueCount = 0x8;
+SystemOption.currValue = 0xC;
+SystemOption.valueStrings = 0x10; // size:0xC an array of strings, each an array of UTF-16
+SystemOption.size = 0x1C;
+
+struct Allocator;
+Allocator.reallocate = 0x8; // vtable offset: (block, bytes, alignment)
+
 struct AActor;
 AActor.location = 0x60; // size:0xC
 AActor.rotation = 0x6C; // size:0xC pitch, yaw, roll, 65536 to a turn
