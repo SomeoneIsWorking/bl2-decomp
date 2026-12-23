@@ -43,3 +43,18 @@ The DLCs' cards and cutscenes are made the same way.
 
 A level starts its scenes from Kismet, often by a remote event that the console's `remoteevent NAME` also fires: in Windshear
 Waste `remoteevent debugknuckledragger2` plays Knuckle Dragger's introduction from anywhere in the level.
+
+## Speech, and waiting for Claptrap
+
+A character that leads the player (Claptrap in Windshear Waste) plays no scene. The level moves him with AI move nodes,
+stops him until the player comes near, and hangs its next step on the end of what he says.
+
+- Each speaker has a `GearboxDialogComponent`; `eventData` is the speech it is in, `eventData.talk` the line
+  (`GearboxDialogAct_Talk`), `eventData.voice` the playing sound.
+- `GearboxDialogComponent_Tick(seconds)` sees that the sound no longer plays, sets `talkEnd` to now plus the line's
+  `OutputDelay`, and once that has passed ends the line and activates its outputs: the next line, or the level's next step.
+  So stopping the sound alone (`AkPlayingHandle_stop`) is a line's ordinary end, come early.
+- `GearboxDialogComponent_StopTalking` is what script calls to silence someone; it ends the line without activating its
+  outputs, so what follows the line does not come.
+- A faster `WorldInfo.TimeDilation` (offset 0x328) speeds up his walk, the doors and the scenes, but not the voices: at 4 he
+  goes from his door to his house in 5 s for 19 s, and then talks as long as ever.

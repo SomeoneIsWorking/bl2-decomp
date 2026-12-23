@@ -80,3 +80,12 @@ SeqAct_Interp.interpData = 0x148;
 
 struct InterpData;
 InterpData.interpLength = 0x58; // seconds
+
+// A character's speech, from the properties' own offsets and the component's tick.
+struct GearboxDialogComponent;
+GearboxDialogComponent.eventData = 0x5C; // the speech it is in, 0 for none
+
+struct GearboxDialogEventData;
+GearboxDialogEventData.talk = 0x54; // the GearboxDialogAct_Talk being spoken, 0 for none
+GearboxDialogEventData.voice = 0x68; // size:0x8 the sound's playing handle: its component, its id
+GearboxDialogEventData.talkEnd = 0x70; // world seconds at which the line counts as over, once its sound has ended
