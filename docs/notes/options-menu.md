@@ -51,3 +51,9 @@ At start `ResX=`, `ResY=`, `WINDOWED`, `FULLSCREEN` and `WINDOWEDFULLSCREEN` on 
 
 `WillowScrollingListDataProviderGamepadOptions.Populate` puts the cursor on row 7 while buttons are being swapped. Counted
 from 0 that is Per-Shot Vibration, not the preset row it was opened from (row 8).
+
+## The frame rate
+
+`SystemOptions[8]` is `VSync` (`-vsync` on the command line sets it for the run); `SystemOptions[13]`, `FramerateLocking`, holds a place in its list: smoothed, 30, 50, 60, 72, 120, none. A change is the console's
+`SCALE SET FramerateLocking N`. `GameEngine_GetMaxTickRate` turns it into a limit each frame, 0 for none; a number after
+`fps=` on the command line, read once into `g_FpsArgument`, goes before it.

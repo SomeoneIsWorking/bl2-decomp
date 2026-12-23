@@ -22,14 +22,14 @@ refuses an image that differs.
 <!-- progress:begin -->
 | image | functions | matched | named in the symbol map | described by a note |
 |---|---|---|---|---|
-| `Borderlands2.exe` | 108969 | 0 | 124 (0.11 %), 0.56 % of code | 155 (0.14 %), 0.88 % of code |
+| `Borderlands2.exe` | 108969 | 0 | 127 (0.12 %), 0.56 % of code | 155 (0.14 %), 0.88 % of code |
 | `PhysXCore.dll` | 5506 | 0 | 1 (0.02 %), 0.17 % of code | 1 (0.02 %), 0.17 % of code |
 | `PhysXCooking.dll` | 869 | 0 | 0 (0.00 %), 0.00 % of code | 0 (0.00 %), 0.00 % of code |
 | `PhysXExtensions.dll` | 518 | 0 | 0 (0.00 %), 0.00 % of code | 0 (0.00 %), 0.00 % of code |
 | `PhysXLoader.dll` | 247 | 0 | 0 (0.00 %), 0.00 % of code | 0 (0.00 %), 0.00 % of code |
 | `bink2w32.dll` | 431 | 0 | 3 (0.70 %), 0.28 % of code | 3 (0.70 %), 0.28 % of code |
 | `steam_api.dll` | 461 | 0 | 0 (0.00 %), 0.00 % of code | 0 (0.00 %), 0.00 % of code |
-| all | 117001 | 0 | 128 (0.11 %), 0.50 % of code | 159 (0.14 %), 0.76 % of code |
+| all | 117001 | 0 | 131 (0.11 %), 0.50 % of code | 159 (0.14 %), 0.76 % of code |
 <!-- progress:end -->
 
 ## Layout

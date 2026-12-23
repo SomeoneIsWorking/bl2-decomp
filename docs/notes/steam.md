@@ -97,3 +97,15 @@ InterlockedExchange(task+0x1c, done ? 0 : -1)
 
 Every call is a local Steam client IPC; see [DLC at boot](dlc-boot.md) for where it sits in the
 startup sequence.
+
+## What the menus put before the player
+
+`FrontendGFxMovie` is the main menu and, as `PauseGFxMovie`, the pause menu.
+
+- `NotifyAtMainMenu` shows `dlgCouldNotConnectSHiFT` ("SHiFT Connection Lost") when the machine has a network
+  (`UIInteraction.HasLinkConnection`, native `OnlineSubsystemSteamworks_execHasLinkConnection`), Bifrost is the SHiFT
+  library in use and SHiFT is not signed in.
+- `WillowPlayerController.CanAcessOakUpsell` (its spelling) asks the same network question first; the Borderlands 3
+  banner (`OpenUpsellNotification`) and advert (`ShowUpsell`) both wait on it. "Oak" is Borderlands 3.
+- The sliding message box: `GetMessagesOfTheDay` gathers `[MOTD]` lines of `WillowMenu.int` that apply (content to
+  install, season pass, SHiFT rewards) and the news feed's; `ShowMOTD` and `HideMOTD` arm each other by timer.

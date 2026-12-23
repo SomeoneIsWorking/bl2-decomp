@@ -11,6 +11,7 @@ UField.next = 0x3C;
 struct UStruct;
 UStruct.super = 0x48;
 UStruct.children = 0x4C;
+UStruct.script = 0x54; // size:0xC an array of bytes, the function's code
 
 struct UFunction;
 UFunction.parametersSize = 0x9E; // size:0x2
@@ -19,7 +20,9 @@ UFunction.parametersSize = 0x9E; // size:0x2
 struct ScriptFrame;
 ScriptFrame.function = 0x10;
 ScriptFrame.object = 0x14;
+ScriptFrame.code = 0x18; // the next byte of script; a native function steps over its own end of parameters
 ScriptFrame.locals = 0x1C; // the parameters first, in order
+ScriptFrame.caller = 0x20; // the frame that called this one, 0 when the engine did
 
 struct WillowSystemSettings;
 WillowSystemSettings.systemOptions = 0x3C; // size:0xC an array of SystemOption
@@ -111,3 +114,6 @@ Pawn.movementSpeedModifier = 0x310; // multiplies GroundSpeed
 
 struct WillowScrollingList;
 WillowScrollingList.indexToEventId = 0x90; // size:0xC an array: each row's number, in the order shown
+
+struct EdgeDetectionPostProcessEffect; // the ink outlines
+EdgeDetectionPostProcessEffect.filterCoefficients = 0x64; // four floats: across along the axes, across along the diagonals, then down the same; all 0 draws no line
