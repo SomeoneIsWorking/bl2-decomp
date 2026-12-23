@@ -491,6 +491,7 @@ NxConvexMesh_vt.getReferenceCount = 0x1C;
 
 struct NxConvexShape_vt;
 NxConvexShape_vt.getConvexMesh = 0xA0;
+NxConvexShape_vt.getConvexMesh_const = 0xA4;
 
 struct NxD6Joint_vt;
 NxD6Joint_vt.loadFromDesc = 0x64;
@@ -669,6 +670,7 @@ NxShape_vt.getType = 0x5C;
 NxShape_vt.setCCDSkeleton = 0x60;
 NxShape_vt.getCCDSkeleton = 0x64;
 NxShape_vt.is = 0x68;
+NxShape_vt.is_const = 0x6C;
 NxShape_vt.setName = 0x70;
 NxShape_vt.getName = 0x74;
 NxShape_vt.setGroupsMask = 0x8C;
@@ -686,6 +688,7 @@ NxTriangleMesh_vt.getReferenceCount = 0x40;
 
 struct NxTriangleMeshShape_vt;
 NxTriangleMeshShape_vt.getTriangleMesh = 0xA0;
+NxTriangleMeshShape_vt.getTriangleMesh_const = 0xA4;
 
 struct NxUserContactReport_vt;
 NxUserContactReport_vt.onContactNotify = 0x0;
