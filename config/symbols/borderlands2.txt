@@ -1,4 +1,4 @@
-// Borderlands2.exe: names from our reverse engineering, unrealsdk's signatures and the exe's own strings.
+// Borderlands2.exe: names from the game's own files, or our own description of what the code does.
 Engine_MakeDirectoryTree = 0x00401CC0; // type:func
 FileManager_MakeDirectory = 0x00409AA0; // type:func
 FileWriter_Open = 0x0040A4B0; // type:func
@@ -11,10 +11,10 @@ Engine_Logf = 0x00486610; // type:func
 Engine_PreInit = 0x004AA1A0; // type:func
 Engine_PreInit_SteamInit = 0x004AB2D9; // type:label
 Engine_TickPackageLoads = 0x004AC870; // type:func
-UObject_GetPathName = 0x004ADA80; // type:func
+UObject_PathName = 0x004ADA80; // type:func
 LogFile_Write = 0x004B2380; // type:func
 UObject_StaticFindObject = 0x004B7500; // type:func
-UObject_StaticConstructObject = 0x004CA5F0; // type:func
+UObject_Construct = 0x004CA5F0; // type:func
 UObject_LoadPackage = 0x004CD190; // type:func
 Engine_WaitForObject_Return = 0x004CE441; // type:label
 Engine_Exit = 0x004CE670; // type:func
@@ -24,7 +24,7 @@ Engine_ReadGameLanguage = 0x004DB1C0; // type:func
 Engine_Localize = 0x004DCC30; // type:func
 MemoryTracker_FindSizeBucket = 0x004E14B0; // type:func
 MemoryTracker_Record = 0x004E18B0; // type:func
-UObject_ProcessEvent = 0x00592BD0; // type:func
+UObject_RunFunction = 0x00592BD0; // type:func
 FullScreenMovie_DecodeFrame = 0x00595660; // type:func
 FullScreenMovie_InputKey = 0x005AB2B0; // type:func
 FullScreenMovie_Create = 0x005AFA30; // type:func
@@ -131,7 +131,7 @@ Wwise_SampleRate = 0x019D3B8C;
 PhysXLoader_DelayImports = 0x019DFC7C;
 g_FileManager = 0x019DFFA4;
 g_SteamInitialized = 0x019F2958;
-g_Malloc = 0x019F29A4;
+g_Allocator = 0x019F29A4;
 g_Names = 0x01A407F4;
 g_Objects = 0x01A82BD0;
 g_ThreadPool = 0x01A82DEC;

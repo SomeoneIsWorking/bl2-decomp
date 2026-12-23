@@ -9,7 +9,7 @@ nothing here is linked or run.
 | Project | Kind | Licence | Build match | What we take |
 |---|---|---|---|---|
 | [openbl2](https://github.com/SomeoneIsWorking/openbl2) (ours, retired) | from-scratch reimplementation of this build; RE notes in `docs/` | ours | same build: its Ghidra database is the one we use | facts from `frontend-flow.md` and `menu-boot-spine.md` (startup state machine `EStartupStep`, `MenuMap` boot, `-nostartupmovies`), restated in [DLC at boot](notes/dlc-boot.md) |
-| [bl-sdk/unrealsdk](https://github.com/bl-sdk/unrealsdk) `src/unrealsdk/game/bl2/` | injected UE3 SDK; byte-pattern signatures | LGPL-3.0 | matched, see below | signature bytes and global names (facts), [engine anchors](notes/engine-anchors.md) |
+| [bl-sdk/unrealsdk](https://github.com/bl-sdk/unrealsdk) `src/unrealsdk/game/bl2/` | injected UE3 SDK; byte-pattern signatures | LGPL-3.0 | matched, see below | signature bytes, for addresses; not its names, [engine anchors](notes/engine-anchors.md) |
 | [McSimp/Borderlands2SDK](https://github.com/McSimp/Borderlands2SDK) | original C++/Lua SDK, generated UE3 headers | MIT | not checked: 2013-14 builds | names only, if needed |
 | [gibbed/Gibbed.Borderlands2](https://github.com/gibbed/Gibbed.Borderlands2) | save editor, `WillowTwoSave` protobuf | Zlib | save format, not the exe | evidence only, if saves come into scope |
 | [UE Explorer / UELib](https://github.com/EliotVU/Unreal-Library) | UE3 package and UnrealScript decompiler | MIT | packages | evidence only (reading `WillowGame.upk` script) |
@@ -42,5 +42,5 @@ As of 2026-10-28: a decompilation or symbol map of any BL2 build; a reimplementa
 boot's DLC step waits on. PhysX 3.4, 4.x and 5.x are BSD-3 (`NVIDIA-Omniverse/PhysX`,
 `NVIDIAGameWorks/PhysX`); 2.8.x is not open source.
 
-No Epic, NVIDIA or Audiokinetic source is used here: a name comes from the game's own files, a public
-project listed above, or our own description of what the code does.
+No Epic, NVIDIA or Audiokinetic source is used here: a name comes from the game's own files or
+is our own description of what the code does. The pattern names above are unrealsdk's.

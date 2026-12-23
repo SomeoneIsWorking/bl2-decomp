@@ -1,4 +1,4 @@
-// Engine objects, read from UObject_GetPathName and UObject_ProcessEvent.
+// Engine objects, read from UObject_PathName and UObject_RunFunction.
 
 struct UObject;
 UObject.outer = 0x28;
@@ -13,7 +13,7 @@ UStruct.super = 0x48;
 UStruct.children = 0x4C;
 
 struct UFunction;
-UFunction.parmsSize = 0x9E; // size:0x2
+UFunction.parametersSize = 0x9E; // size:0x2
 
 struct AActor;
 AActor.location = 0x60; // size:0xC
