@@ -1,0 +1,9 @@
+[project]
+name = "bl2-decomp"
+version = "0.1.0"
+description = "Borderlands 2 (PC) reverse engineering: pinned images, symbol map and RE notes"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false

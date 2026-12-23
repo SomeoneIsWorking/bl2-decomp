@@ -1,0 +1,30 @@
+// Engine objects, read from UObject_GetPathName and UObject_ProcessEvent.
+
+struct UObject;
+UObject.outer = 0x28;
+UObject.name = 0x2C; // size:0x8 the g_Names index, then the instance number
+UObject.class = 0x34;
+
+struct UField;
+UField.next = 0x3C;
+
+struct UStruct;
+UStruct.super = 0x48;
+UStruct.children = 0x4C;
+
+struct UFunction;
+UFunction.parmsSize = 0x9E; // size:0x2
+
+struct NameEntry;
+NameEntry.text = 0x10;
+
+struct FullScreenMovie;
+FullScreenMovie.skippable = 0x64;
+
+// The game's own kernel for its radial force fields: a push outwards inside a radius.
+struct RadialForceFieldKernel;
+RadialForceFieldKernel.strength = 0xC;
+RadialForceFieldKernel.radius = 0x10;
+RadialForceFieldKernel.torque = 0x14;
+RadialForceFieldKernel.fade = 0x18; // one over the radius
+RadialForceFieldKernel.fades = 0x1C; // whether it weakens towards the radius

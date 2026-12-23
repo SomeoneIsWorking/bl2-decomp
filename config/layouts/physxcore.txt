@@ -1,0 +1,247 @@
+// PhysX 2.8.4 structures the exe and PhysXCore share, read from PhysXCore's saveToDesc functions and the
+// exe's own constructors. Descriptors of a kind of shape or joint continue the common one.
+
+// What Borderlands2.exe reads directly in an Nx object: its vtable, then two words of its own.
+struct NxObject;
+NxObject.userData = 0x4;
+
+struct NxSceneDesc;
+NxSceneDesc.gravity = 0x0;
+NxSceneDesc.userNotify = 0xC;
+NxSceneDesc.contactReport = 0x24;
+NxSceneDesc.maxTimestep = 0x2C;
+NxSceneDesc.maxIterations = 0x30;
+
+struct NxActorDesc;
+NxActorDesc.pose = 0x0;
+NxActorDesc.body = 0x30;
+NxActorDesc.density = 0x34;
+NxActorDesc.flags = 0x38;
+NxActorDesc.group = 0x3C;
+NxActorDesc.dominanceGroup = 0x3E;
+NxActorDesc.contactReportFlags = 0x40;
+NxActorDesc.forceFieldMaterial = 0x44;
+NxActorDesc.userData = 0x48;
+NxActorDesc.name = 0x4C;
+NxActorDesc.compartment = 0x50;
+// An NxArray of NxShapeDesc pointers: its first and past-the-last elements.
+NxActorDesc.shapesBegin = 0x5C;
+NxActorDesc.shapesEnd = 0x60;
+
+struct NxBodyDesc;
+NxBodyDesc.massPose = 0x0;
+NxBodyDesc.inertia = 0x30;
+NxBodyDesc.mass = 0x3C;
+NxBodyDesc.linearVelocity = 0x40;
+NxBodyDesc.angularVelocity = 0x4C;
+NxBodyDesc.wakeUpCounter = 0x58;
+NxBodyDesc.linearDamping = 0x5C;
+NxBodyDesc.angularDamping = 0x60;
+NxBodyDesc.maxAngularVelocity = 0x64;
+NxBodyDesc.ccdThreshold = 0x68;
+NxBodyDesc.flags = 0x6C;
+NxBodyDesc.sleepAngular = 0x70;
+NxBodyDesc.sleepLinear = 0x74;
+NxBodyDesc.solverIterations = 0x78;
+NxBodyDesc.contactThreshold = 0x7C;
+NxBodyDesc.sleepEnergy = 0x80;
+NxBodyDesc.sleepDamping = 0x84;
+
+struct NxShapeDesc;
+NxShapeDesc.type = 0x4;
+NxShapeDesc.localPose = 0x8;
+NxShapeDesc.flags = 0x38;
+NxShapeDesc.group = 0x3C;
+NxShapeDesc.material = 0x3E;
+NxShapeDesc.ccdSkeleton = 0x40;
+NxShapeDesc.density = 0x44;
+NxShapeDesc.mass = 0x48;
+NxShapeDesc.skinWidth = 0x4C;
+NxShapeDesc.userData = 0x50;
+NxShapeDesc.name = 0x54;
+NxShapeDesc.groupsMask = 0x58;
+// The shape's own fields follow the common ones.
+NxShapeDesc.ownFields = 0x6C;
+
+struct NxWheelShapeDesc;
+NxWheelShapeDesc.radius = 0x6C;
+NxWheelShapeDesc.suspensionTravel = 0x70;
+NxWheelShapeDesc.suspension = 0x74; // spring, damper, target
+NxWheelShapeDesc.longitudinalTire = 0x80;
+NxWheelShapeDesc.lateralTire = 0x98;
+NxWheelShapeDesc.inverseWheelMass = 0xB0;
+NxWheelShapeDesc.wheelFlags = 0xB4;
+NxWheelShapeDesc.motorTorque = 0xB8;
+NxWheelShapeDesc.brakeTorque = 0xBC;
+NxWheelShapeDesc.steerAngle = 0xC0;
+
+struct NxMaterialDesc;
+NxMaterialDesc.dynamicFriction = 0x0;
+NxMaterialDesc.staticFriction = 0x4;
+NxMaterialDesc.restitution = 0x8;
+NxMaterialDesc.flags = 0x20;
+NxMaterialDesc.frictionCombine = 0x24;
+NxMaterialDesc.restitutionCombine = 0x28;
+
+struct NxJointDesc;
+NxJointDesc.type = 0x4;
+NxJointDesc.actors = 0x8;
+NxJointDesc.localNormals = 0x10;
+NxJointDesc.localAxes = 0x28;
+NxJointDesc.localAnchors = 0x40;
+NxJointDesc.maxForce = 0x58;
+NxJointDesc.maxTorque = 0x5C;
+NxJointDesc.userData = 0x68;
+NxJointDesc.name = 0x6C;
+NxJointDesc.jointFlags = 0x70;
+
+struct NxD6JointDesc; // size:0x184
+NxD6JointDesc.linearMotion = 0x74; // x, y, z
+NxD6JointDesc.swing1Motion = 0x80;
+NxD6JointDesc.swing2Motion = 0x84;
+NxD6JointDesc.twistMotion = 0x88;
+// Each soft limit: value, restitution, spring, damping.
+NxD6JointDesc.linearLimit = 0x8C;
+NxD6JointDesc.swing1Limit = 0x9C;
+NxD6JointDesc.swing2Limit = 0xAC;
+NxD6JointDesc.twistLow = 0xBC;
+NxD6JointDesc.twistHigh = 0xCC;
+// Each drive: type, spring, damping, force limit.
+NxD6JointDesc.linearDrive = 0xDC; // x, y, z
+NxD6JointDesc.swingDrive = 0x10C;
+NxD6JointDesc.twistDrive = 0x11C;
+NxD6JointDesc.slerpDrive = 0x12C;
+NxD6JointDesc.drivePosition = 0x13C;
+NxD6JointDesc.driveOrientation = 0x148;
+NxD6JointDesc.driveLinearVelocity = 0x158;
+NxD6JointDesc.driveAngularVelocity = 0x164;
+NxD6JointDesc.flags = 0x180;
+
+struct NxPulleyJointDesc; // size:0xA8
+NxPulleyJointDesc.anchors = 0x74; // two points
+NxPulleyJointDesc.distance = 0x8C;
+NxPulleyJointDesc.stiffness = 0x90;
+NxPulleyJointDesc.ratio = 0x94;
+NxPulleyJointDesc.flags = 0x98;
+
+struct NxForceFieldDesc;
+NxForceFieldDesc.pose = 0x0;
+NxForceFieldDesc.actor = 0x30;
+NxForceFieldDesc.coordinates = 0x34;
+NxForceFieldDesc.group = 0x50;
+NxForceFieldDesc.groupsMask = 0x54;
+NxForceFieldDesc.kernel = 0x64;
+NxForceFieldDesc.fluidType = 0x6C;
+NxForceFieldDesc.clothType = 0x70;
+NxForceFieldDesc.bodyType = 0x78;
+NxForceFieldDesc.userData = 0x84;
+
+struct NxForceFieldShapeDesc;
+NxForceFieldShapeDesc.type = 0x4; // a ShapeType
+NxForceFieldShapeDesc.pose = 0x8; // in the field's frame
+NxForceFieldShapeDesc.ownFields = 0x40;
+
+struct NxFluidDesc;
+NxFluidDesc.maxParticles = 0x40;
+NxFluidDesc.reserve = 0x44;
+NxFluidDesc.restParticlesPerMeter = 0x48;
+NxFluidDesc.restDensity = 0x4C;
+// These two are multiples of the rest distance; the first is for one step.
+NxFluidDesc.motionLimit = 0x54;
+NxFluidDesc.collisionDistance = 0x58;
+NxFluidDesc.viscosity = 0x64;
+NxFluidDesc.damping = 0x6C;
+NxFluidDesc.acceleration = 0x74;
+// Against static shapes; the same three against dynamic ones follow at 0xa0.
+NxFluidDesc.restitution = 0x90;
+NxFluidDesc.dynamicFriction = 0x94;
+NxFluidDesc.staticFriction = 0x98;
+NxFluidDesc.simulationMethod = 0xB4;
+NxFluidDesc.collisionMethod = 0xB8;
+NxFluidDesc.group = 0xBC;
+NxFluidDesc.groupsMask = 0xC0;
+NxFluidDesc.particles = 0xD4; // an NxParticleData the SDK writes
+NxFluidDesc.deletedCount = 0x114;
+NxFluidDesc.deletedIds = 0x118;
+NxFluidDesc.deletedStride = 0x11C;
+NxFluidDesc.createdCount = 0x124;
+NxFluidDesc.createdIds = 0x128;
+NxFluidDesc.createdStride = 0x12C;
+NxFluidDesc.packets = 0x134;
+NxFluidDesc.packetCount = 0x138;
+NxFluidDesc.flags = 0x13C;
+NxFluidDesc.userData = 0x140;
+
+// NxParticleData: where the count is, the arrays, then their strides.
+struct NxParticleData;
+NxParticleData.count = 0x0;
+NxParticleData.position = 0x4;
+NxParticleData.velocity = 0x8;
+NxParticleData.life = 0xC;
+NxParticleData.density = 0x10;
+NxParticleData.id = 0x14;
+NxParticleData.flags = 0x18;
+NxParticleData.normal = 0x1C;
+NxParticleData.positionStride = 0x20;
+NxParticleData.velocityStride = 0x24;
+NxParticleData.lifeStride = 0x28;
+NxParticleData.densityStride = 0x2C;
+NxParticleData.idStride = 0x30;
+NxParticleData.flagsStride = 0x34;
+NxParticleData.normalStride = 0x38;
+
+struct NxParticleUpdateData;
+NxParticleUpdateData.count = 0x4;
+NxParticleUpdateData.forces = 0x8;
+NxParticleUpdateData.flags = 0xC;
+NxParticleUpdateData.ids = 0x10;
+NxParticleUpdateData.flagsStride = 0x18;
+NxParticleUpdateData.idsStride = 0x1C;
+
+// What the game sets through NxCloth's own methods right after is left out.
+struct NxClothDesc;
+NxClothDesc.mesh = 0x0;
+NxClothDesc.pose = 0x4;
+NxClothDesc.density = 0x3C;
+NxClothDesc.meshData = 0xA4; // an NxMeshData the SDK writes
+NxClothDesc.groupsMask = 0xFC;
+NxClothDesc.group = 0x128;
+NxClothDesc.flags = 0x12C;
+NxClothDesc.userData = 0x130;
+
+// NxMeshData: each array with its stride.
+struct NxMeshData;
+NxMeshData.positions = 0x0;
+NxMeshData.normals = 0x4;
+NxMeshData.positionStride = 0x8;
+NxMeshData.normalStride = 0xC;
+NxMeshData.maxVertices = 0x10;
+NxMeshData.vertexCount = 0x14;
+NxMeshData.indices = 0x18;
+NxMeshData.indexStride = 0x1C;
+NxMeshData.maxIndices = 0x20;
+NxMeshData.indexCount = 0x24;
+NxMeshData.parents = 0x28;
+NxMeshData.parentStride = 0x2C;
+NxMeshData.maxParents = 0x30;
+NxMeshData.parentCount = 0x34;
+NxMeshData.dirtyFlags = 0x38;
+
+// NxClothMeshDesc, as NxClothMesh::saveToDesc fills it.
+struct NxClothMeshDesc; // size:0x34
+NxClothMeshDesc.vertices = 0x0;
+NxClothMeshDesc.triangles = 0x4;
+NxClothMeshDesc.pointStride = 0x8;
+NxClothMeshDesc.triangleStride = 0xC;
+NxClothMeshDesc.points = 0x10;
+NxClothMeshDesc.indices = 0x14;
+NxClothMeshDesc.flags = 0x18;
+
+// NxContactPair, handed to NxUserContactReport::onContactNotify.
+struct NxContactPair;
+NxContactPair.actors = 0x0;
+NxContactPair.stream = 0x8;
+NxContactPair.normalForce = 0xC;
+NxContactPair.frictionForce = 0x18;
+NxContactPair.deleted = 0x24;
+NxContactPair.bytes = 0x28;

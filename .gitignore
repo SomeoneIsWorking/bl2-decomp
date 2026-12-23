@@ -1,0 +1,9 @@
+# The player's own install and everything made from it; never committed.
+/install/
+/env-assets/
+# Local tooling.
+/.venv/
+__pycache__/
+*.pyc
+/scratch/
+/build/

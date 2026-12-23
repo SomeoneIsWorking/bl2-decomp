@@ -1,0 +1,6 @@
+// bink2w32.dll.
+DirectSound_FindOwnerWindow = 0x10008C40; // type:func
+DirectSound_SetTrackMix = 0x10008EE4; // type:label
+DirectSound_Open = 0x10009680; // type:func
+DirectSound_LoadLibrary = 0x10009B3C; // type:label
+Bink_ProbeCpu = 0x1002ED30; // type:func

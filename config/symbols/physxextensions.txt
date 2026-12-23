@@ -1,0 +1,2 @@
+// PhysXExtensions.dll.
+NxExtensionQuickLoad_vtable = 0x1001A778;

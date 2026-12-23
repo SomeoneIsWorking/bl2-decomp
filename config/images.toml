@@ -1,0 +1,105 @@
+# The images this decomp covers: the player's own Steam install, pinned by SHA-256.
+# Sections were read from these exact files; a file with the same hash has the same layout.
+
+[[image]]
+file = "Binaries/Win32/Borderlands2.exe"
+size = 27452248
+sha256 = "1231b384aea791bc51286664627d03e27d6a77ffd4ec3bb5001186c136504c17"
+image_base = 0x00400000
+symbols = "config/symbols/borderlands2.txt"
+layouts = "config/layouts/borderlands2.txt"
+sections = [
+  { name = ".text", start = 0x00401000, size = 0x1215200, execute = true },
+  { name = ".rdata", start = 0x01617000, size = 0x3a0c00, execute = false },
+  { name = ".data", start = 0x019b8000, size = 0x12d6ac, execute = false },
+  { name = ".tls", start = 0x01ae6000, size = 0x2800, execute = false },
+  { name = ".rsrc", start = 0x01ae9000, size = 0x1f6e00, execute = false },
+  { name = ".reloc", start = 0x01ce0000, size = 0x255e00, execute = false },
+]
+
+[[image]]
+file = "Binaries/Win32/PhysXCore.dll"
+size = 4318208
+sha256 = "0a3cbcbd17febd22c354510e5bfcd24fe2660e8b86601406ed229cb4f4e7b164"
+image_base = 0x10000000
+symbols = "config/symbols/physxcore.txt"
+layouts = "config/layouts/physxcore.txt"
+sections = [
+  { name = ".text", start = 0x10001000, size = 0x284000, execute = true },
+  { name = ".rdata", start = 0x10285000, size = 0x2f400, execute = false },
+  { name = ".data", start = 0x102b5000, size = 0x1a408, execute = false },
+  { name = ".nv_fatb", start = 0x102d0000, size = 0x149000, execute = false },
+  { name = ".nvFatBi", start = 0x10419000, size = 0x200, execute = false },
+  { name = ".rsrc", start = 0x1041a000, size = 0x600, execute = false },
+  { name = ".reloc", start = 0x1041b000, size = 0x1b400, execute = false },
+]
+
+[[image]]
+file = "Binaries/Win32/PhysXCooking.dll"
+size = 377856
+sha256 = "aa707ef61bc18160d5ffcc9b265088884a4f44d2596a75452c6129dabee4ee77"
+image_base = 0x10000000
+symbols = "config/symbols/physxcooking.txt"
+sections = [
+  { name = ".text", start = 0x10001000, size = 0x4ce00, execute = true },
+  { name = ".rdata", start = 0x1004e000, size = 0x9800, execute = false },
+  { name = ".data", start = 0x10058000, size = 0x6808, execute = false },
+  { name = ".rsrc", start = 0x1005f000, size = 0x600, execute = false },
+  { name = ".reloc", start = 0x10060000, size = 0x3a00, execute = false },
+]
+
+[[image]]
+file = "Binaries/Win32/PhysXExtensions.dll"
+size = 147968
+sha256 = "b04c6adac65712eb9a7be470ccbfb5ed96e7f6a1369e5dfcbe79e9825e627ee5"
+image_base = 0x10000000
+symbols = "config/symbols/physxextensions.txt"
+sections = [
+  { name = ".text", start = 0x10001000, size = 0x18e00, execute = true },
+  { name = ".rdata", start = 0x1001a000, size = 0x5800, execute = false },
+  { name = ".data", start = 0x10020000, size = 0x4620, execute = false },
+  { name = ".rsrc", start = 0x10025000, size = 0x600, execute = false },
+  { name = ".reloc", start = 0x10026000, size = 0x2800, execute = false },
+]
+
+[[image]]
+file = "Binaries/Win32/PhysXLoader.dll"
+size = 58880
+sha256 = "cadd014e68d2edae4e9285594fd7ae1ba7254d7994509854c1fabfbf7535746c"
+image_base = 0x10000000
+symbols = "config/symbols/physxloader.txt"
+sections = [
+  { name = ".text", start = 0x10001000, size = 0x9800, execute = true },
+  { name = ".rdata", start = 0x1000b000, size = 0x2400, execute = false },
+  { name = ".data", start = 0x1000e000, size = 0x2adc, execute = false },
+  { name = ".rsrc", start = 0x10011000, size = 0x600, execute = false },
+  { name = ".reloc", start = 0x10012000, size = 0x1000, execute = false },
+]
+
+[[image]]
+file = "Binaries/Win32/bink2w32.dll"
+size = 304128
+sha256 = "140397399714b7b281cc76c1ea56e3f02f28d2b39fe00ea143b315a303997a17"
+image_base = 0x10000000
+symbols = "config/symbols/bink2w32.txt"
+sections = [
+  { name = ".text", start = 0x10001000, size = 0x33400, execute = true },
+  { name = ".rdata", start = 0x10035000, size = 0x6800, execute = false },
+  { name = ".data", start = 0x1003c000, size = 0x23100, execute = false },
+  { name = ".rsrc", start = 0x10060000, size = 0x4e00, execute = false },
+  { name = ".reloc", start = 0x10065000, size = 0x1a00, execute = false },
+]
+
+[[image]]
+file = "Binaries/Win32/steam_api.dll"
+size = 105808
+sha256 = "b55054a9d9287c704b8e0ad3acfef1ea5c3fa6982b20b7e36466dc76a6ad8925"
+image_base = 0x3b400000
+symbols = "config/symbols/steam_api.txt"
+sections = [
+  { name = ".text", start = 0x3b401000, size = 0x10800, execute = true },
+  { name = ".rdata", start = 0x3b412000, size = 0x4400, execute = false },
+  { name = ".data", start = 0x3b417000, size = 0x3224, execute = false },
+  { name = ".rsrc", start = 0x3b41b000, size = 0x800, execute = false },
+  { name = ".reloc", start = 0x3b41c000, size = 0x1c00, execute = false },
+]

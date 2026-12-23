@@ -1,0 +1,18 @@
+// PhysXCore.dll 2.8.4: interface vtables, named from the method names the DLL reports (tools/re/nx_slots.py).
+ForceFieldLinearKernel_Evaluate = 0x10132700; // type:func
+ForceField_ApplyToTarget = 0x101362D0; // type:func
+NxActor_vtable = 0x1029B0B0;
+NxConvexMesh_vtable = 0x1029BDE4;
+NxD6Joint_vtable = 0x1029CCB8;
+NxForceFieldLinearKernel_vtable = 0x1029DA50;
+NxForceFieldShapeGroup_vtable = 0x1029E04C;
+NxMaterial_vtable = 0x1029EE30;
+NxPhysicsSDK_vtable = 0x1029F9D0;
+NxClothMesh_vtable = 0x1029FD00;
+NxScene_vtable = 0x102A2EE8;
+NxTriangleMesh_vtable = 0x102A3F08;
+NxCompartment_vtable = 0x102A4ED4;
+NxCloth_vtable = 0x102A6000;
+NxSoftBody_vtable = 0x102A6F58;
+NxFluid_vtable = 0x102A82A8;
+NxFluidEmitter_vtable = 0x102A8760;
