@@ -40,6 +40,9 @@ are in the [layouts](../../config/layouts/borderlands2.txt).
 - Shader constants wait in the device object with the first and last changed register (`0x00eecc60`, `0x00eecd80`, and the
   same behind `0x00eeceb0`, `0x00eecec0`). `D3D9Device_DrawIndexed` (`0x00ef0960`) sends what changed
   (`0x00eedae0`, `0x00eedbb0`) before it draws.
+- `D3D9Device_DrawIndexedFromMemory` (`0x00ef0cf0`) copies the caller's vertices and indices into the device's own
+  dynamic buffers and draws from those; it is not Direct3D's draw from memory. Every pass over the whole picture draws
+  its rectangle this way, two triangles with the indices 0 1 3, 0 3 2.
 - `LocalVertexFactoryConstants_SetMesh` (`0x005ec6d0`) sets the constants of one mesh: its matrices, moved by the view's
   shift, and the sign of its winding. The last four are only of use with a decal's scale but are always set.
 - `D3D9Device_SetSampler` (`0x00eec910`) sets ten sampler states and the texture for every texture of every draw, and
