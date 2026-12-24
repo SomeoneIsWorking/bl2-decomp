@@ -50,6 +50,19 @@ are in the [layouts](../../config/layouts/borderlands2.txt).
 - `D3D9Device_SetTargets` (`0x00ef0710`) takes all 20 textures off first, since a target may be one of them;
   `D3D9Device_ClearPixelTextures` (`0x00eef420`) and `D3D9Device_ClearVertexTextures` (`0x00eef450`) do so for one kind.
 
+## The passes of a frame
+
+`SceneRenderer_BeginGroup` (`0x00bfbf00`) draws the world, then what lies in front of it, in this order:
+
+1. `SceneRenderer_PrePass` (`0x00bfbde0`): the depth of every large opaque mesh, no colour. Skipped when the renderer's word
+   at `0xcc` is 0, which its constructor decides (`SceneRenderer_ChoosesPrePass`, `0x00bf9cb8`): the setting
+   DirectionalLightmaps is on and lighting is shown.
+2. `SceneRenderer_BeginOcclusionTests` (`0x00bc2490`): the boxes the graphics chip is asked about, against that depth.
+3. `SceneRenderer_BasePass` (`0x00bf8800`): every opaque mesh with its material, testing and writing depth.
+
+After it come the shadow maps, each laid over the picture in turn, and the lights, which draw the lit meshes once more and
+add to the colour. So a mesh is drawn three times before anything transparent, and again for every shadow it casts.
+
 ## Occlusion
 
 - An object is drawn when the graphics chip saw some of its box in an earlier frame. `OcclusionHistory` keeps one set of
