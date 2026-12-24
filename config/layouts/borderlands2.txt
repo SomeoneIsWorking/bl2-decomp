@@ -117,3 +117,142 @@ WillowScrollingList.indexToEventId = 0x90; // size:0xC an array: each row's numb
 
 struct EdgeDetectionPostProcessEffect; // the ink outlines
 EdgeDetectionPostProcessEffect.filterCoefficients = 0x64; // four floats: across along the axes, across along the diagonals, then down the same; all 0 draws no line
+
+// The engine's array: what a TArray field above holds.
+struct Array; // size:0xC
+Array.data = 0x0;
+Array.count = 0x4;
+Array.capacity = 0x8;
+
+// Read from Frustum_TestBox: planes in groups of four, each group 16 floats: four x, four y, four z, four distances.
+struct Frustum;
+Frustum.inlinePlanes = 0x80; // size:0x80
+Frustum.planes = 0x100; // 0 while they fit inline
+Frustum.planeCount = 0x110;
+
+// A node of a static mesh's tree of triangle ranges, read from IndexRangeTree_CollectInFrustum.
+struct IndexRangeNode; // size:0x2C
+IndexRangeNode.children = 0x0; // size:0x8 four signed 16-bit indices of nodes, all -1 in a leaf
+IndexRangeNode.firstIndex = 0x8;
+IndexRangeNode.count = 0xC; // of triangles, or of a strip's indices
+IndexRangeNode.center = 0x14; // size:0xC three floats
+IndexRangeNode.extent = 0x20; // size:0xC three floats
+
+struct IndexRange; // size:0x8
+IndexRange.firstIndex = 0x0;
+IndexRange.count = 0x4;
+
+// What a material instance gives a drawing thread, read from MaterialInstanceProxy_FindVector and its neighbours.
+struct MaterialInstanceProxy;
+MaterialInstanceProxy.parent = 0x5C; // the material interface it falls back to
+MaterialInstanceProxy.selected = 0x68;
+MaterialInstanceProxy.hovered = 0x6C;
+MaterialInstanceProxy.vectors = 0x74; // size:0xC an array of MaterialVector
+MaterialInstanceProxy.scalars = 0x80; // size:0xC an array of MaterialScalar
+MaterialInstanceProxy.textures = 0x8C; // size:0xC an array of MaterialTexture
+
+// Each begins with the parameter's name, 8 bytes.
+struct MaterialVector; // size:0x18
+MaterialVector.value = 0x8; // size:0x10
+struct MaterialScalar; // size:0xC
+MaterialScalar.value = 0x8;
+struct MaterialTexture; // size:0xC
+MaterialTexture.value = 0x8;
+
+struct Texture;
+Texture.resource = 0x50;
+
+// Vtable offsets of a material proxy and of a material interface.
+struct MaterialProxyMethods;
+MaterialProxyMethods.findVector = 0x4;
+MaterialProxyMethods.findScalar = 0x8;
+MaterialProxyMethods.findTexture = 0xC;
+struct MaterialMethods;
+MaterialMethods.chooseProxy = 0x17C; // (selected, hovered)
+MaterialMethods.resource = 0x198; // (quality)
+
+struct MaterialInstance;
+MaterialInstance.proxies = 0x78; // size:0xC the plain one, the selected, the hovered
+
+// The Direct3D 9 implementation of g_RenderDevice. Shader constants wait here until the next draw sends the dirty ones.
+struct D3D9Device;
+D3D9Device.direct3d = 0x10; // the IDirect3DDevice9
+D3D9Device.vertexConstants = 0x60; // size:0x1000 registers of four floats
+D3D9Device.firstDirtyVertexConstant = 0x11A0;
+D3D9Device.lastDirtyVertexConstant = 0x11A4;
+D3D9Device.pixelConstants = 0x11C0; // size:0xE00
+D3D9Device.firstDirtyPixelConstant = 0x2100;
+D3D9Device.lastDirtyPixelConstant = 0x2104;
+// The last changed one's number follows each first one's.
+D3D9Device.vertexBools = 0x1060; // size:0x40
+D3D9Device.vertexIntegers = 0x10A0; // size:0x100
+D3D9Device.firstDirtyVertexBool = 0x11A8;
+D3D9Device.firstDirtyVertexInteger = 0x11B0;
+D3D9Device.pixelBools = 0x1FC0; // size:0x40
+D3D9Device.pixelIntegers = 0x2000; // size:0x100
+D3D9Device.firstDirtyPixelBool = 0x2108;
+D3D9Device.firstDirtyPixelInteger = 0x2110;
+D3D9Device.isLost = 0x2120;
+D3D9Device.instances = 0x2304;
+D3D9Device.instanceStreams = 0x2308; // a bit for each stream of instance data, drawn one by one without g_HasInstancing
+struct RenderDeviceMethods;
+RenderDeviceMethods.setVertexConstants = 0x1A0; // (shader, buffer, offset, bytes, values, index)
+
+// Where a vertex factory's shader keeps the constants of a mesh, read from LocalVertexFactoryConstants_SetMesh: each an
+// offset and a size in bytes, 16 bits both.
+struct LocalVertexFactoryConstants;
+LocalVertexFactoryConstants.localToShiftedWorld = 0x4; // the mesh's matrix, moved by SceneView.shift
+LocalVertexFactoryConstants.windingSign = 0x8;
+LocalVertexFactoryConstants.worldToLocal = 0xC;
+LocalVertexFactoryConstants.decalScale = 0x10; // these four are 1 and the plain matrices without a decal's scale
+LocalVertexFactoryConstants.inverseDecalScale = 0x14;
+LocalVertexFactoryConstants.decalInverse = 0x18;
+LocalVertexFactoryConstants.decalTransform = 0x1C;
+
+struct MeshElement;
+MeshElement.localToWorld = 0xC; // these three are addresses, of a matrix, a matrix and three floats
+MeshElement.worldToLocal = 0x10;
+MeshElement.decalScale = 0x14;
+MeshElement.flags = 0x5D; // size:0x1 bit 2: it has a decal's scale
+
+struct Shader;
+Shader.flags = 0x10; // size:0x1 bit 0: the device holds it
+Shader.resource = 0x34;
+
+struct SceneView;
+SceneView.shift = 0x210; // size:0xC added to world positions before drawing
+
+// The Direct3D 9 resources. The engine passes each by an interface inside it: a sampler state's at 0x8, a texture's at
+// 0xC, a vertex or index buffer's at 0x4.
+struct D3D9SamplerState;
+D3D9SamplerState.magFilter = 0x8;
+D3D9SamplerState.minFilter = 0xC;
+D3D9SamplerState.mipFilter = 0x10;
+D3D9SamplerState.addressU = 0x14;
+D3D9SamplerState.addressV = 0x18;
+D3D9SamplerState.addressW = 0x1C;
+D3D9SamplerState.mipBias = 0x20; // a float, 0 for the draw's own
+D3D9SamplerState.borderColor = 0x24;
+struct D3D9Texture;
+D3D9Texture.direct3d = 0x8;
+D3D9Texture.flags = 0x14; // size:0x1 bit 0: its colours are sRGB
+
+struct RasterState;
+RasterState.fillMode = 0x0;
+RasterState.cullMode = 0x4;
+RasterState.depthBias = 0x8;
+RasterState.slopeDepthBias = 0xC;
+
+struct Material;
+Material.resources = 0x300; // size:0x8 one for each quality
+Material.proxies = 0x308; // size:0xC as MaterialInstance.proxies
+struct MaterialProxy;
+MaterialProxy.material = 0x58;
+struct MaterialResource;
+MaterialResource.shaders = 0x5C; // 0 until compiled
+
+// One material's meshes in the list StaticDrawList_DrawVisible walks, an array of their addresses.
+struct DrawListMaterial;
+DrawListMaterial.meshNumbers = 0x4; // each mesh's number, its place in the view's visibility bytes
+DrawListMaterial.meshes = 0x10; // size:0xC an array; each entry takes 12 bytes
+DrawListMaterial.meshCount = 0x14;

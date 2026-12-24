@@ -8,6 +8,7 @@
 //   info                       program path, SHA-256, image base and size
 //   refs <hexaddr>...          every reference to each address, with its kind and function
 //   dwords <hexaddr> <count>   little-endian 32-bit words from an address, each with the function it points into
+//   functions                  every function's address ranges, as entry, first and last byte, name
 //   batch <file>               one query per line of <file>, each under a `#### <line>` header
 //@category BL2
 import ghidra.app.decompiler.DecompInterface;
@@ -71,6 +72,7 @@ public class Bl2Query extends GhidraScript {
             case "info" -> info();
             case "refs" -> refs(operands);
             case "dwords" -> dwords(operands[0], Integer.parseInt(operands[1]));
+            case "functions" -> functions();
             default -> throw new IllegalArgumentException("unknown mode " + mode);
         }
     }
@@ -80,6 +82,15 @@ public class Bl2Query extends GhidraScript {
                 currentProgram.getExecutablePath(), currentProgram.getExecutableSHA256(),
                 currentProgram.getImageBase(), currentProgram.getMinAddress(), currentProgram.getMaxAddress(),
                 currentProgram.getFunctionManager().getFunctionCount());
+    }
+
+    private void functions() {
+        for (Function function : currentProgram.getFunctionManager().getFunctions(true)) {
+            for (var range : function.getBody()) {
+                out.printf("%s\t%s\t%s\t%s%n", function.getEntryPoint(), range.getMinAddress(), range.getMaxAddress(),
+                        function.getName());
+            }
+        }
     }
 
     private void dwords(String text, int count) throws Exception {
