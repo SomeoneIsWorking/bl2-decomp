@@ -196,7 +196,11 @@ D3D9Device.isLost = 0x2120;
 D3D9Device.instances = 0x2304;
 D3D9Device.instanceStreams = 0x2308; // a bit for each stream of instance data, drawn one by one without g_HasInstancing
 struct RenderDeviceMethods;
+RenderDeviceMethods.setVertexStream = 0x130; // (stream, buffer, stride, by instance, vertices an instance, instances)
+RenderDeviceMethods.setSampler = 0x15C; // of the pixel shader
 RenderDeviceMethods.setVertexConstants = 0x1A0; // (shader, buffer, offset, bytes, values, index)
+RenderDeviceMethods.setPixelConstantsToo = 0x1B4;
+RenderDeviceMethods.setVertexConstantsToo = 0x1B8;
 
 // Where a vertex factory's shader keeps the constants of a mesh, read from LocalVertexFactoryConstants_SetMesh: each an
 // offset and a size in bytes, 16 bits both.
@@ -220,7 +224,16 @@ Shader.flags = 0x10; // size:0x1 bit 0: the device holds it
 Shader.resource = 0x34;
 
 struct SceneView;
+SceneView.viewer = 0x18; // the actor whose eyes it is
+SceneView.frame = 0x54; // the number material values are kept under
 SceneView.shift = 0x210; // size:0xC added to world positions before drawing
+SceneView.origin = 0x2E0; // size:0xC three floats
+SceneView.projection = 0x2EC; // a float, above 0 in a perspective view
+SceneView.levelDistanceScale = 0x460;
+SceneView.squaredDistanceScale = 0x464;
+SceneView.vectorA = 0x490; // size:0x10 for materials, as vectorB; what they hold is not known
+SceneView.vectorB = 0x4B0; // size:0x10 its last float is never given below k_SmallestViewVectorB
+SceneView.relevances = 0x7D8; // size:0xC an array of 32 bits a thing: bit 24 once known, bit 2 when its static meshes draw
 
 // The Direct3D 9 resources. The engine passes each by an interface inside it: a sampler state's at 0x8, a texture's at
 // 0xC, a vertex or index buffer's at 0x4.
@@ -247,6 +260,7 @@ struct Material;
 Material.resources = 0x300; // size:0x8 one for each quality
 Material.proxies = 0x308; // size:0xC as MaterialInstance.proxies
 struct MaterialProxy;
+MaterialProxy.flags = 0x4; // bit 0: its values may be kept for a frame
 MaterialProxy.material = 0x58;
 struct MaterialResource;
 MaterialResource.shaders = 0x5C; // 0 until compiled
@@ -256,3 +270,73 @@ struct DrawListMaterial;
 DrawListMaterial.meshNumbers = 0x4; // each mesh's number, its place in the view's visibility bytes
 DrawListMaterial.meshes = 0x10; // size:0xC an array; each entry takes 12 bytes
 DrawListMaterial.meshCount = 0x14;
+
+// What a view decides about a thing, read from PrimitiveProxy_IsShownIn, PrimitiveProxy_CastsShadowIn and
+// StaticMeshVisibility_Add.
+struct PrimitiveProxy;
+PrimitiveProxy.sceneInfo = 0x10;
+PrimitiveProxy.squaredDrawDistance = 0xA0;
+PrimitiveProxy.flags = 0xBC; // size:0x1 bit 1: hidden, 2: shown only to the actors listed, 3: hidden from them, 4: only its owner sees it, 5: its owner does not
+PrimitiveProxy.actors = 0xD4; // size:0xC an array
+struct PrimitiveSceneInfo;
+PrimitiveSceneInfo.staticMeshes = 0x10; // size:0xC an array of StaticMesh addresses
+PrimitiveSceneInfo.number = 0x1C;
+PrimitiveSceneInfo.flags = 0x3C; // bits 1 and 3: it casts shadows, 4: also when hidden, 26: every level of detail draws
+PrimitiveSceneInfo.center = 0x40; // size:0xC
+PrimitiveSceneInfo.extent = 0x4C; // size:0xC
+PrimitiveSceneInfo.owner = 0x6C;
+struct StaticMesh;
+StaticMesh.flags = 0x5C; // bits 3, 11 and 12: the passes it takes part in
+StaticMesh.level = 0x69; // size:0x1 of detail
+StaticMesh.nearest = 0x6C; // squared distances
+StaticMesh.farthest = 0x70;
+StaticMesh.number = 0x7C;
+struct StaticMeshVisibility;
+StaticMeshVisibility.view = 0xC;
+StaticMeshVisibility.visible = 0x120; // size:0xC an array of a byte for each static mesh
+StaticMeshVisibility.thingCount = 0x12C;
+
+struct VertexFactory;
+VertexFactory.streams = 0x14; // size:0xC0 of VertexFactoryStream
+VertexFactory.streamCount = 0xD4;
+VertexFactory.instances = 0x1C0;
+struct VertexFactoryStream; // size:0xC
+VertexFactoryStream.buffer = 0x0;
+VertexFactoryStream.stride = 0x4;
+VertexFactoryStream.byInstance = 0x8;
+struct VertexBuffer;
+VertexBuffer.resource = 0x14;
+
+// Where a shader keeps a material's constants, read from MaterialPixelConstants_Set. The first three are an offset and a
+// size, 16 bits each; the arrays hold MaterialConstant.
+struct MaterialConstants;
+MaterialConstants.viewOrigin = 0x0;
+MaterialConstants.viewVectorA = 0x20;
+MaterialConstants.viewVectorB = 0x24;
+MaterialConstants.scalars = 0x28; // size:0xC four scalars to an entry
+MaterialConstants.vectors = 0x34; // size:0xC
+MaterialConstants.textures = 0x40; // size:0xC
+struct MaterialConstant; // size:0x8
+MaterialConstant.value = 0x0; // which of the values
+MaterialConstant.offset = 0x4; // size:0x2 a sampler's number for a texture
+MaterialConstant.bytes = 0x6; // size:0x2
+// The values a material's expressions came to, kept while MaterialValues_Update finds the frame's number.
+struct MaterialValues;
+MaterialValues.frame = 0x0;
+MaterialValues.scalars = 0x4; // size:0xC an array of four floats
+MaterialValues.vectors = 0x10; // size:0xC an array of four floats
+MaterialValues.textures = 0x1C; // size:0xC an array of TextureResource addresses
+struct MaterialContext;
+MaterialContext.material = 0x0; // a proxy
+MaterialContext.view = 0x10;
+MaterialContext.keepsValues = 0x14;
+MaterialContext.linear = 0x18; // whatever the samplers say of minification
+
+struct TextureResource;
+TextureResource.texture = 0x14; // the device's, by its interface
+TextureResource.samplerState = 0x18;
+TextureResource.lastUsed = 0x1C; // size:0x8 a double, g_Now
+TextureResource.fadeAmount = 0x28; // these four are floats: mips just loaded fade in by the bias
+TextureResource.fadeStart = 0x2C;
+TextureResource.fadeRate = 0x30;
+TextureResource.mipBias = 0x34;

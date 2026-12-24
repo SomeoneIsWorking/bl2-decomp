@@ -8,12 +8,18 @@ are in the [layouts](../../config/layouts/borderlands2.txt).
 - `Frustum_TestBox` (`0x00504010`) answers two bits about a box given by its centre and half size: some of it is inside
   the view, some of it is outside. Planes come in groups of four, and a count that does not fill the last group still
   tests all four.
+- `Frustum_TouchesBox` (`0x005041e0`) answers only whether some of the box is inside, and `Frustum_ClassifyBox`
+  (`0x00504340`) whether it is outside, crossing or wholly inside.
+- `PrimitiveProxy_IsShownIn` (`0x0063f9b0`) and `PrimitiveProxy_CastsShadowIn` (`0x0063fa60`) decide from an object's flags
+  and its owner whether a view shows it. `StaticMeshVisibility_Add` (`0x00bdabb0`) then marks the numbers of its static
+  meshes that are within their distances in the view's visibility bytes.
 - A large static mesh keeps its triangles in a tree with four children to a node. `IndexRangeTree_CollectInFrustum`
   (`0x005ca0c0`) adds the index ranges of the leaves in view to an array; once a node is wholly inside,
   `IndexRangeTree_CollectAll` (`0x005c2930`) takes the rest of it untested. `IndexRangeTree_AddRange` (`0x005bdc20`) makes
   the last range longer when the new one continues it; two triangle strips are joined by four extra indices.
 - `StaticDrawList_DrawVisible` (`0x00bd4800`) walks a list sorted by material. Each material holds its meshes and their
-  numbers, and a mesh is drawn when the view's visibility byte of its number is set.
+  numbers, and a mesh is drawn when the view's visibility byte of its number is set. The compiler made 27 more copies of
+  it, one for each way of drawing (`StaticDrawList_DrawVisible_*`), alike in every byte but the calls.
 
 ## Materials
 
@@ -24,6 +30,10 @@ are in the [layouts](../../config/layouts/borderlands2.txt).
 - An instance and a plain material each have three proxies, and `MaterialInstance_ChooseProxy` (`0x006093c0`) or
   `Material_ChooseProxy` (`0x005e3790`) picks the plain, selected or hovered one.
 - `MaterialUses_OnlyBit` (`0x0055ae50`) and `MaterialUses_SetBit` (`0x0054c760`) work on 128-bit sets of material features.
+
+- A material's shader constants come in two steps: `MaterialValues_Update` (`0x00641a90`) works out the values when they
+  have aged, then the second half of the function that sets a shader's (`0x00b286d0` for pixels, `0x00b28ba0` for
+  vertices) copies them to registers and sets the textures.
 
 ## The Direct3D 9 device
 
