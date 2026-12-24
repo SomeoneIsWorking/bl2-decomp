@@ -33,10 +33,22 @@ the screen, a fifth of the speed, at any sensitivity.
 ## Mouse or gamepad
 
 `g_GamepadInUse` is set by the poll of the gamepads once one of them does something, and cleared when none is connected.
-`WillowPlayerInput_UpdateUsingGamepad` copies it to `PlayerInput.bUsingGamepad` every frame. The menus and the prompts follow that flag:
+`WillowPlayerInput_UpdateUsingGamepad` copies it to `PlayerInput.bUsingGamepad`, though not every
+frame: before the player's first press in a level it was not seen to run. The menus and the prompts follow that flag:
 with it set, menus drop the mouse and the prompts name a controller's buttons.
+
+In a menu the mouse's motion comes from DirectInput, and only says that the pointer moved: the place is the Windows cursor's in the
+window (`Viewport_GetMousePos` `0x00F1ADF0`, `GetMouseX` `0x00F1ACF0`, `GetMouseY` `0x00F1AD70`), which must move by itself. Those three scale from the desktop's size to the
+picture's in windowed full screen alone; in full screen the game counts on the display having taken the picture's size.
 
 ## The crosshair's colour
 
 `WillowHUDGFxMovie.DesiredCrosshairColor` (`myHUD.HUDMovie` of the PlayerController) is an `ECrosshairColor`: 0 none, 1 white, 2 red
 over an enemy, 3 green over a friend.
+
+## What is in reach
+
+`WillowPlayerController.CurrentUsableObject` is the switch, chest or person the use button would act on, `CurrentSeenPickupable` and
+`CurrentTouchedPickupable` what it would pick up, `ReviveTarget` a friend who is down; all are none otherwise. A gamepad has one button
+for use and reload; the keyboard's R only reloads. `WillowPlayerPawn.MyActionSkill` is set only while the skill runs; the level is
+`PlayerReplicationInfo.ExpLevel`.
