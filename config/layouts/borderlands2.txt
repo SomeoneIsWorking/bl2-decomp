@@ -13,6 +13,9 @@ UStruct.super = 0x48;
 UStruct.children = 0x4C;
 UStruct.script = 0x54; // size:0xC an array of bytes, the function's code
 
+struct UProperty;
+UProperty.offset = 0x60; // where its value lies in the object
+
 struct UFunction;
 UFunction.parametersSize = 0x9E; // size:0x2
 
@@ -44,6 +47,7 @@ AActor.location = 0x60; // size:0xC
 AActor.rotation = 0x6C; // size:0xC pitch, yaw, roll, 65536 to a turn
 
 struct PlayerInput;
+PlayerInput.flags = 0xE4; // bUsingGamepad is 0x1
 PlayerInput.mouseX = 0x108;
 PlayerInput.mouseY = 0x10C;
 
@@ -73,6 +77,7 @@ struct LocalPlayer;
 LocalPlayer.actor = 0x40; // its PlayerController
 
 struct PlayerController;
+PlayerController.pawn = 0x190; // 0 while the player has no body: logos, loading
 PlayerController.playerReplicationInfo = 0x194;
 PlayerController.cinematicFlags = 0x678; // bCinematicMode is 0x20000
 PlayerController.controllingDirTrackInst = 0x69C; // the camera track that holds the player's view, 0 for none

@@ -29,3 +29,14 @@ For each stick of the device's `InputDeviceDefinition` (the controller's is `Rig
 
 So a stick held at the edge turns at 2.0 from the hip and at 0.4 x FOV / DefaultFOV zoomed: against what is on
 the screen, a fifth of the speed, at any sensitivity.
+
+## Mouse or gamepad
+
+`g_GamepadInUse` is set by the poll of the gamepads once one of them does something, and cleared when none is connected.
+`WillowPlayerInput_UpdateUsingGamepad` copies it to `PlayerInput.bUsingGamepad` every frame. The menus and the prompts follow that flag:
+with it set, menus drop the mouse and the prompts name a controller's buttons.
+
+## The crosshair's colour
+
+`WillowHUDGFxMovie.DesiredCrosshairColor` (`myHUD.HUDMovie` of the PlayerController) is an `ECrosshairColor`: 0 none, 1 white, 2 red
+over an enemy, 3 green over a friend.
