@@ -73,8 +73,12 @@ struct LocalPlayer;
 LocalPlayer.actor = 0x40; // its PlayerController
 
 struct PlayerController;
+PlayerController.playerReplicationInfo = 0x194;
 PlayerController.cinematicFlags = 0x678; // bCinematicMode is 0x20000
 PlayerController.controllingDirTrackInst = 0x69C; // the camera track that holds the player's view, 0 for none
+
+struct WillowPlayerReplicationInfo;
+WillowPlayerReplicationInfo.menuFlags = 0x3D0; // bGFxMenuOpen is 0x10000: the main menu, the pause menu or the status menu is open
 
 struct SeqAct_Interp;
 SeqAct_Interp.position = 0x130; // seconds

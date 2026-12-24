@@ -44,4 +44,17 @@ are in the [layouts](../../config/layouts/borderlands2.txt).
   shift, and the sign of its winding. The last four are only of use with a decal's scale but are always set.
 - `D3D9Device_SetSampler` (`0x00eec910`) sets ten sampler states and the texture for every texture of every draw, and
   `D3D9Device_SetRasterState` (`0x00eee7c0`), `D3D9Device_SetScissor` (`0x00eec780`) and `D3D9Device_SetVertexStream`
-  (`0x00eec580`) are as direct: nothing checks whether the state is already set.
+  (`0x00eec580`) are as direct: nothing checks whether the state is already set. The same goes for
+  `D3D9Device_SetDepthState` (`0x00eed160`), `D3D9Device_SetStencilState` (`0x00eed1c0`) and `D3D9Device_SetBlendState`
+  (`0x00eed300`), each of which copies a state object's words to 3, 13 and 12 render states.
+- `D3D9Device_SetTargets` (`0x00ef0710`) takes all 20 textures off first, since a target may be one of them;
+  `D3D9Device_ClearPixelTextures` (`0x00eef420`) and `D3D9Device_ClearVertexTextures` (`0x00eef450`) do so for one kind.
+
+## Occlusion
+
+- An object is drawn when the graphics chip saw some of its box in an earlier frame. `OcclusionHistory` keeps one set of
+  queries a frame for as many frames as there are graphics chips and one more, or for one frame with a single chip
+  (`OcclusionHistory_Construct`, `0x0059a0b0`, reads `g_GraphicsChips`, `0x019bae5c`). `OcclusionHistory_Answer` (`0x005983d0`)
+  reads the oldest set, and `D3D9Device_QueryResult` (`0x00efc140`) asks until the answer is there.
+- So with one chip the drawing thread waits at the first answer until the chip has finished the frame before.
+- With more frames kept, an object that has just come into view can be hidden for one frame by an answer from before.
