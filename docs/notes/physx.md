@@ -275,6 +275,16 @@ flags +0x18; indices are 32-bit.
 The pennants in Claptrap's Place: 464 vertices with room for 592, 682 triangles, 4 held vertices,
 flags `0x9070`, 0.1 m thick, tearing at 4.5 times their length.
 
+### Drawing a cloth
+
+Read 2026-12-25 from the exe. The processor makes a cloth's vertices, in a job (`SkinnedMesh_SkinInJob`, `0x00A764A0`) or while drawing
+(`SkinnedMesh_CacheVertices`, `0x00A6E0A0`), two copies of one routine: it skins the mesh, puts the cloth's positions and normals over it,
+then works out a tangent for each vertex.
+
+A vertex that tearing added lies past the mesh's own. The routine gives it the position, the normal and the places in the textures, the
+last from the vertex it was torn from, but neither **colour nor tangent**: the tangents end with the mesh's own vertices. It keeps whatever
+the memory held, and the job's array is new each frame, so torn cloth turns dark for single frames.
+
 ## Meshes, sleep, filtering and drives
 
 - **Mesh accessors**: `NxConvexMesh` and `NxTriangleMesh` share getCount `+0x8`, getBase `+0x10` and

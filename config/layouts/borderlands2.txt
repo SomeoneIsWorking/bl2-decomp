@@ -376,3 +376,26 @@ Shadow.isSeen = 0x13e; // a byte
 
 struct Light;
 Light.type = 0x14c; // a byte
+
+// A skinned mesh drawn from vertices the processor makes (docs/notes/physx.md, the cloth interface).
+struct SkinnedMesh;
+SkinnedMesh.mesh = 0x34; // the SkeletalMesh
+SkinnedMesh.frame = 0xBC; // the SkinnedMeshFrame it draws
+SkinnedMesh.vertices = 0xC4; // size:0xC an array of SkinnedVertex, kept from frame to frame
+
+struct SkinnedMeshFrame;
+SkinnedMeshFrame.clothCount = 0xA8; // of the cloth's vertices, those tearing added too
+SkinnedMeshFrame.clothParents = 0xAC; // size:0xC for each, the one it was torn from
+SkinnedMeshFrame.vertices = 0xE0; // size:0xC an array of SkinnedVertex, made anew for each frame
+
+struct SkinnedVertex; // size:0x28
+SkinnedVertex.position = 0x0; // size:0xC
+SkinnedVertex.colour = 0xC;
+SkinnedVertex.tangent = 0x10; // a byte for each axis
+SkinnedVertex.normal = 0x14; // likewise, the fourth the side the third axis is on
+SkinnedVertex.places = 0x18; // size:0x10 in the textures, two of them
+
+struct SkeletalMesh;
+SkeletalMesh.clothToVertex = 0x198; // size:0xC an array: the mesh's vertex for each of the cloth's
+SkeletalMesh.weldedCloth = 0x1C0; // how many of the cloth's vertices are welded; none in a cloth that tears
+SkeletalMesh.clothFlags = 0x25C; // bit 0: it tears
