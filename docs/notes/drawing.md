@@ -81,3 +81,8 @@ targets, a larger one for the shadow of a whole scene, `Shadow_DrawMap` (`0x00bf
 `SceneTargets_EndShadowMap` (`0x00bd0e60`) copies out the part that was drawn, and `SceneRenderer_LayShadowOnPicture`
 (`0x00befa30`) sets the picture as target again and darkens it, by the stencil. So the target changes twice for each shadow. A
 shadow keeps its size at `0xf0`, its place within the map at `0xf8` and its border at `0x100`.
+
+`SceneTargets_Create` (`0x00bd8580`) makes the shadow maps, one for objects and one for whole scenes, each a depth texture that
+the chip compares and filters itself where it can. Beside each it makes a colour texture and surface of one 32-bit float a
+pixel (the game's pixel format 14): the map itself on chips without depth textures, and unused elsewhere. The format's
+Direct3D meaning, as every other's, is set in `D3D9Device_Construct` (`0x00efd8a0`).
