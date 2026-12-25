@@ -72,6 +72,12 @@ RadialForceFieldKernel.torque = 0x14;
 RadialForceFieldKernel.fade = 0x18; // one over the radius
 RadialForceFieldKernel.fades = 0x1C; // whether it weakens towards the radius
 
+// The Steam service, from its functions.
+struct OnlineSubsystemSteamworks;
+OnlineSubsystemSteamworks.loginStatus = 0x111; // a byte: 0 signed out
+OnlineSubsystemSteamworks.signedInPlayer = 0x148; // the controller number of the one player Steam knows
+OnlineSubsystemSteamworks.cachedProfile = 0x170; // the profile object read or written last
+
 // A Matinee scene, from the properties' own offsets in a running game.
 struct Engine;
 Engine.gamePlayers = 0x48C; // size:0xC an array of LocalPlayer
