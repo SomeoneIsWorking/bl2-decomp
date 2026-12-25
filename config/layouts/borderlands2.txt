@@ -361,3 +361,18 @@ MoviePlayer.inWorld = 0x98; // size:0xC the same for those drawn into a texture
 struct OpenMovie;
 OpenMovie.visible = 0x44;
 OpenMovie.takesInput = 0x54; // set for a menu, a dialog and the like, clear for the HUD
+
+// One shadow of a light, read from SceneRenderer_LightShadows, Shadow_DrawMap and SceneRenderer_LayShadowOnPicture. The
+// sun has one shadow by distance after another, the nearest in the larger map.
+struct Shadow;
+Shadow.light = 0x8;
+Shadow.resolution = 0xf0; // across, then down, without the borders
+Shadow.place = 0xf8; // within its map: across, then down
+Shadow.border = 0x100; // across, then down
+Shadow.distance = 0x130; // 0: the nearest
+Shadow.isReversed = 0x138; // a byte: the map starts at depth 0, not 1
+Shadow.isWholeScene = 0x13c; // a byte
+Shadow.isSeen = 0x13e; // a byte
+
+struct Light;
+Light.type = 0x14c; // a byte
