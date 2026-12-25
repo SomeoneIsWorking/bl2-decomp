@@ -74,3 +74,10 @@ add to the colour. So a mesh is drawn three times before anything transparent, a
   reads the oldest set, and `D3D9Device_QueryResult` (`0x00efc140`) asks until the answer is there.
 - So with one chip the drawing thread waits at the first answer until the chip has finished the frame before.
 - With more frames kept, an object that has just come into view can be hidden for one frame by an answer from before.
+
+The lights are `SceneRenderer_Lights` (`0x00bfb2a0`). For one light, `SceneRenderer_LightShadows` (`0x00bfab10`) lists the
+shadows that are seen, sorts them, and takes them one at a time: `SceneTargets_BeginShadowMap` (`0x00bd0d40`) sets one of two
+targets, a larger one for the shadow of a whole scene, `Shadow_DrawMap` (`0x00bf8c10`) draws the casters,
+`SceneTargets_EndShadowMap` (`0x00bd0e60`) copies out the part that was drawn, and `SceneRenderer_LayShadowOnPicture`
+(`0x00befa30`) sets the picture as target again and darkens it, by the stencil. So the target changes twice for each shadow. A
+shadow keeps its size at `0xf0`, its place within the map at `0xf8` and its border at `0x100`.
