@@ -359,6 +359,11 @@ TextureResource.fadeStart = 0x2C;
 TextureResource.fadeRate = 0x30;
 TextureResource.mipBias = 0x34;
 
+// One gamepad, from the poll that reads them all (Viewport_PollGamepads).
+struct GamepadRecord;
+GamepadRecord.connected = 0x1EC; // the poll asks XInput only while it is set; the game sets one unset record every few seconds
+GamepadRecord.next = 0x1F4;
+
 // What plays the Flash movies (docs/notes/flash-movies.md).
 struct MoviePlayer;
 MoviePlayer.open = 0x10; // size:0xC an array of OpenMovie, the ones on the screen
@@ -367,6 +372,7 @@ MoviePlayer.inWorld = 0x98; // size:0xC the same for those drawn into a texture
 struct OpenMovie;
 OpenMovie.visible = 0x44;
 OpenMovie.takesInput = 0x54; // set for a menu, a dialog and the like, clear for the HUD
+OpenMovie.object = 0x5C; // its GFxMoviePlayer
 
 // One shadow of a light, read from SceneRenderer_LightShadows, Shadow_DrawMap and SceneRenderer_LayShadowOnPicture. The
 // sun has one shadow by distance after another, the nearest in the larger map.

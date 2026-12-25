@@ -13,10 +13,13 @@ main menu's second line of players reads "Press ... to join!".
 
 - A controller is a player's number: XInput user N is controller N, and the keyboard and mouse are controller 0, as XInput
   user 0 is. A key of a controller without a player reaches the menu that is open: `FrontendGFxMovie.DefaultHandleInputKey`
-  runs `HandleSplitscreenJoinAttempt` for A and Start. In play Start shows "wants to play! Press ... for splitscreen players!",
+  runs `HandleSplitscreenJoinAttempt` as A or Start comes up; the pause menu keeps Start for itself. In play Start shows "wants to play! Press ... for splitscreen players!",
   and the first player's pause menu takes the join.
 - `HandleSplitscreenJoinAttempt` asks the online service whether the player is signed in and opens its sign-in page when
   not. The Steam service has no such page, so `bSplitJoinInProgress` stays set and nothing more happens.
+- The poll (`Viewport_PollGamepads`) asks XInput only for users whose record in `g_Gamepads` says connected, and the game
+  sets that of one absent user every few seconds to look again: the first press on a new gamepad can go unheard.
+- `PlayerInput.bUsingGamepad` is each player's own, copied from the one `g_GamepadInUse`; menus and prompts follow it.
 - Leaving writes the player's profile and waits for the service to say so (`SplitscreenHelper`).
 
 ## The Steam service serves one player
