@@ -42,7 +42,8 @@ Option 7, `Fullscreen`: 0 full screen, 1 windowed, 2 windowed full screen, from 
 `SetRes` ends in `GameWindow_Resize(width, height, full screen, windowed full screen, x, y)`:
 
 - full screen: the size becomes the adapter mode nearest to it (`RenderDevice_SnapToDisplayMode`);
-- windowed: a window larger than the work area is shrunk, and the picture's sides rounded down to 8 pixels;
+- windowed: a window larger than the screen (`g_VirtualScreen`, or `g_WorkArea`) is shrunk, and the picture's sides rounded down to
+  8 pixels while the window keeps its size. The screen's size is read once, at start;
 - windowed full screen: a borderless window of the screen's size, `ResX=` and `ResY=` on the command line first.
 
 At start `ResX=`, `ResY=`, `WINDOWED`, `FULLSCREEN` and `WINDOWEDFULLSCREEN` on the command line replace the saved values.

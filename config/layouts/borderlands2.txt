@@ -57,6 +57,9 @@ WillowSystemSettings.systemOptions = 0x3C; // size:0xC an array of SystemOption
 WillowSystemSettings.supportedResolutions = 0x48; // size:0xC an array of width, height
 WillowSystemSettings.queuedResolution = 0x54; // -1 when none is waiting for the player's yes
 
+struct GameWindow; // the engine's viewport on Windows
+GameWindow.window = 0x68; // its HWND
+
 struct SystemOption;
 SystemOption.name = 0x0; // size:0x8
 SystemOption.valueCount = 0x8;

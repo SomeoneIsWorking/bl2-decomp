@@ -298,6 +298,10 @@ g_ResX = 0x01A9BF40; // the system settings' picture size
 g_ResY = 0x01A9BF44;
 g_Fullscreen = 0x01A9BF48;
 g_WindowedFullscreen = 0x01A9BF4C;
+g_WorkArea = 0x01ACA750; // size:0x10 the screen's left, top, right and bottom without its taskbar; this and the three below are read once, at start
+g_VirtualScreen = 0x01ACA760; // size:0x10 left, top, width and height over every monitor, used as a rectangle
+g_ScreenWidth = 0x01ACA7A0; // the primary monitor's
+g_ScreenHeight = 0x01ACA7A4;
 g_HasFpsArgument = 0x01AAC7F4; // whether the command line held "fps="; then its number is the frame rate limit
 g_FpsArgument = 0x01AAC7F8; // a float; 0 is no limit
 g_FpsArgumentRead = 0x01AAC7FC; // bit 0 once GameEngine_GetMaxTickRate has looked for it
