@@ -12,8 +12,11 @@ Read 2026-12-24 from the exe and the movies in `WillowGame.upk` and `Startup.upk
   lays split screen one above the other.
 - The dark backdrops are plain rectangles: `UI_Popup_DialogBox.DialogBox` has one of exactly the stage's size at 55% opacity,
   `UI_FrontEnd_TitleMenusClik.TitleMenusClik` one 1520 wide.
+- A dialog is `GFxUIManager.ShowDialog()` of a PlayerController, then `SetText`, `AppendButton` for each, `ApplyLayout`. `DialogResult` is the
+  tag of the button chosen, or `CancelButtonTag`; the box closes with it.
 - `g_MoviePlayer` lists the open ones. Main menu, options, pause menu and dialogs take input; the HUD does not, and nothing is open
   through the logos and loading. The replicated `bGFxMenuOpen` flag misses the options pages.
+  The main and the pause menu stay in the list, taking input, under the pages opened from them. `WPCOwner` of a movie is the player whose it is.
 
 ## The gameplay page's toggles
 

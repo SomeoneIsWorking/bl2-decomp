@@ -293,7 +293,8 @@ its radius and its suspension's travel, looks for the ground. x is its axle, z t
 
 - **Axes at the contact**: the axle laid on the ground's plane gives the side, side x normal the way ahead; the steer angle turns both
   about the normal.
-- **Suspension**: a spring and damper from the ray's full length to where it hits, less the target value, that only pushes. It pushes along the
+- **Suspension**: a spring and damper from the ray's full length less the target value to where it hits, that only pushes. The cars'
+  target is -0.8, which lifts them: by the ride height of a car in the game, 75 units above what the other sign gives. It pushes along the
   ground's normal, or along the wheel's own axis with flag `0x1`. Nearer than the radius a rigid contact is added.
 - **Axle**: on the ground its speed is the ground's under it over the radius; motor and brake, each times the inverse wheel mass, add to it and
   take from it, the brake not past zero. In the air only motor and brake act. With flag `0x10` the game gives the speed (setAxleSpeed).

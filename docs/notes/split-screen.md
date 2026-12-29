@@ -15,6 +15,9 @@ main menu's second line of players reads "Press ... to join!".
   user 0 is. A key of a controller without a player reaches the menu that is open: `FrontendGFxMovie.DefaultHandleInputKey`
   runs `HandleSplitscreenJoinAttempt` as A or Start comes up; the pause menu keeps Start for itself. In play Start shows "wants to play! Press ... for splitscreen players!",
   and the first player's pause menu takes the join.
+- All input goes through two methods of the viewport client, `WillowGameViewportClient_InputKey` (viewport, controller, key's name, event,
+  amount, whether a gamepad's) and `WillowGameViewportClient_InputAxis` (viewport, controller, axis' name, amount, seconds, whether a
+  gamepad's). The keyboard and the mouse come with controller 0; with 1 in its place they play for the second player.
 - `HandleSplitscreenJoinAttempt` asks the online service whether the player is signed in and opens its sign-in page when
   not. The Steam service has no such page, so `bSplitJoinInProgress` stays set and nothing more happens.
 - The poll (`Viewport_PollGamepads`) asks XInput only for users whose record in `g_Gamepads` says connected, and the game

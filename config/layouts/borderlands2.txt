@@ -1,9 +1,29 @@
 // Engine objects, read from UObject_PathName and UObject_RunFunction.
 
 struct UObject;
+UObject.flags = 0x8; // 0x4000 is never freed; on a class 0x1000 says its reference tokens are made
+UObject.flagsHigh = 0xC; // 0x2 nothing refers to it, 0x20000000 it is being destroyed
 UObject.outer = 0x28;
 UObject.name = 0x2C; // size:0x8 the g_Names index, then the instance number
 UObject.class = 0x34;
+
+// Its virtual methods, by offset in the vtable.
+struct UObjectMethods;
+UObjectMethods.isPendingKill = 0x3C;
+UObjectMethods.addReferencedObjects = 0x108; // (ReferenceList): what no token tells
+
+struct UClass;
+UClass.referenceTokens = 0x1C0; // size:0xC an array: where its objects hold references (docs/notes/garbage.md)
+
+struct Component;
+Component.owner = 0x40;
+
+struct Actor;
+Actor.destroyFlags = 0xB8; // a byte: 0x10 is deleted
+
+// What the mark fills: an array of objects, then the object whose references are being added.
+struct ReferenceList;
+ReferenceList.holder = 0xC;
 
 struct UField;
 UField.next = 0x3C;
