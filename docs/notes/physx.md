@@ -285,6 +285,28 @@ A vertex that tearing added lies past the mesh's own. The routine gives it the p
 last from the vertex it was torn from, but neither **colour nor tangent**: the tangents end with the mesh's own vertices. It keeps whatever
 the memory held, and the job's array is new each frame, so torn cloth turns dark for single frames.
 
+## The wheel shape
+
+Read 2026-12-26 from PhysXCore: `NpWheelShape` (vtable `0x2a4af0`) passes each call to the wheel itself (vtable `0x297970`), whose step
+is `0x1017eef0` (contacts) and `0x1017dfc0` (the axle). A wheel is no body: a ray from the shape's origin down its own y axis, as long as
+its radius and its suspension's travel, looks for the ground. x is its axle, z the way it rolls.
+
+- **Axes at the contact**: the axle laid on the ground's plane gives the side, side x normal the way ahead; the steer angle turns both
+  about the normal.
+- **Suspension**: a spring and damper from the ray's full length to where it hits, less the target value, that only pushes. It pushes along the
+  ground's normal, or along the wheel's own axis with flag `0x1`. Nearer than the radius a rigid contact is added.
+- **Axle**: on the ground its speed is the ground's under it over the radius; motor and brake, each times the inverse wheel mass, add to it and
+  take from it, the brake not past zero. In the air only motor and brake act. With flag `0x10` the game gives the speed (setAxleSpeed).
+- **Slip**: ahead, the speed over the ground less radius x axle speed, over the latter's size where that is above 1; aside, the angle
+  between the way ahead and the way it goes. Flags `0x4` and `0x2` make them plain speeds.
+- **Tyre** (`0x10010870`), with v the slip's size: t = v / extremum slip gives (t + t^2 - t^3) x extremum value; then
+  t = (v - extremum slip) / (asymptote slip - extremum slip) goes by 3t^2 - 2t^3 to the asymptote value; level from there. Both tyres'
+  grips are scaled back onto the ellipse of their extremum values.
+- **Friction**: grip x contact force x the cosine between the wheel's y and the normal x the step's length x the stiffness factor / (62.5 x step)^4 is the
+  stiffness of a spring that takes the contact's speed aside to 0, and ahead to radius x axle speed. A contact that moved less than the
+  skin is held at its place too. With flag `0x40` both are plain friction instead, limited by grip x force x step.
+- `NxWheelContactData` is in `config/layouts/physxcore.txt`; getContact returns the shape under the wheel, or null.
+
 ## Meshes, sleep, filtering and drives
 
 - **Mesh accessors**: `NxConvexMesh` and `NxTriangleMesh` share getCount `+0x8`, getBase `+0x10` and

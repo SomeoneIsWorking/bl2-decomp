@@ -44,7 +44,24 @@ picture's in windowed full screen alone; in full screen the game counts on the d
 ## The crosshair's colour
 
 `WillowHUDGFxMovie.DesiredCrosshairColor` (`myHUD.HUDMovie` of the PlayerController) is an `ECrosshairColor`: 0 none, 1 white, 2 red
-over an enemy, 3 green over a friend.
+over an enemy, 3 green over a friend. `CurrentTargetable` is whom it means. Red reaches past the enemy: measured 2026-12-26 on enemies
+60 to 80 units wide, about 40 units beside the middle at 2480 units away, 80 at 790 and 110 at 420.
+
+## Where a shot goes
+
+Read 2026-12-26 from `WillowGame.upk` and a running game. A weapon asks `WillowWeapon.GetAdjustedAim(StartFireLoc)` before each shot; it is script and
+returns `Instigator.GetAdjustedAimFor(self, StartFireLoc)`, which for a player is the view with the weapon's inaccuracy added. The spread of
+a shot's bullets comes after it. A vehicle's weapon has a GetAdjustedAim of its own. The engine makes the call, not script, so the frame is the
+function's own and the parameter lies in its locals.
+
+`Weapon.LastFireTime` changes with every shot; the ammunition need not, since a skill can make a shot free.
+
+## Which key does what
+
+`InputDeviceDefinition` objects list each device's buttons and their actions; `InputDevice_Keyboard` has 25 and leaves Alt free. The player's
+changes are pairs of names, the key an action has by default and the one it has now: `WillowPlayerInput.KeyRebindings`, and in the profile
+(setting 149) the text "default,now,default,now". `WillowPlayerController.ApplyKeyRebinding(text)` with `SetupInputDevices()` puts them into effect,
+`SetKeyRebinding` saves them too. An action on a mouse button can so be given a key.
 
 ## What is in reach
 

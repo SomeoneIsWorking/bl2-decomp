@@ -20,7 +20,9 @@ struct UBoolProperty;
 UBoolProperty.mask = 0x80; // its bit in the word at UProperty.offset
 
 struct UFunction;
+UFunction.flags = 0x8C; // 0x400 for a native one, whose caller leaves the parameters in its own code
 UFunction.parametersSize = 0x9E; // size:0x2
+UFunction.code = 0xA8; // what the engine calls for a native one: (the caller's ScriptFrame, result)
 
 // What a native function called from script gets: who called, and the caller's variables.
 struct ScriptFrame;
@@ -411,3 +413,10 @@ struct SkeletalMesh;
 SkeletalMesh.clothToVertex = 0x198; // size:0xC an array: the mesh's vertex for each of the cloth's
 SkeletalMesh.weldedCloth = 0x1C0; // how many of the cloth's vertices are welded; none in a cloth that tears
 SkeletalMesh.clothFlags = 0x25C; // bit 0: it tears
+
+// The game's window on its viewport, and what it asks of it, as vtable slots (WillowGameViewportClient_IsWidescreen).
+struct GameViewportClient;
+GameViewportClient.viewport = 0x44;
+struct ViewportMethods;
+ViewportMethods.getSizeX = 0x8;
+ViewportMethods.getSizeY = 0xC;

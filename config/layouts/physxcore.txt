@@ -101,6 +101,28 @@ NxWheelShapeDesc.motorTorque = 0xB8;
 NxWheelShapeDesc.brakeTorque = 0xBC;
 NxWheelShapeDesc.steerAngle = 0xC0;
 
+// How a tyre's grip goes with its slip: a vtable, then these.
+struct NxTireFunctionDesc;
+NxTireFunctionDesc.extremumSlip = 0x4;
+NxTireFunctionDesc.extremumValue = 0x8;
+NxTireFunctionDesc.asymptoteSlip = 0xC;
+NxTireFunctionDesc.asymptoteValue = 0x10;
+NxTireFunctionDesc.stiffnessFactor = 0x14;
+
+// What NxWheelShape's getContact fills.
+struct NxWheelContactData;
+NxWheelContactData.point = 0x0;
+NxWheelContactData.normal = 0xC;
+NxWheelContactData.longitudinal = 0x18;
+NxWheelContactData.lateral = 0x24;
+NxWheelContactData.force = 0x30;
+NxWheelContactData.longitudinalSlip = 0x34;
+NxWheelContactData.lateralSlip = 0x38;
+NxWheelContactData.longitudinalImpulse = 0x3C;
+NxWheelContactData.lateralImpulse = 0x40;
+NxWheelContactData.material = 0x44; // size:0x2
+NxWheelContactData.distance = 0x48; // from the wheel's origin down to the point
+
 struct NxMaterialDesc;
 NxMaterialDesc.dynamicFriction = 0x0;
 NxMaterialDesc.staticFriction = 0x4;
@@ -695,3 +717,31 @@ NxUserContactReport_vt.onContactNotify = 0x0;
 
 struct NxUserNotify_vt;
 NxUserNotify_vt.onJointBreak = 0x0;
+
+struct NxWheelShape_vt;
+NxWheelShape_vt.saveToDesc = 0x9C;
+NxWheelShape_vt.setRadius = 0xA0;
+NxWheelShape_vt.setSuspensionTravel = 0xA4;
+NxWheelShape_vt.getRadius = 0xA8;
+NxWheelShape_vt.getSuspensionTravel = 0xAC;
+NxWheelShape_vt.setSuspension = 0xB0;
+NxWheelShape_vt.setLongitudinalTire = 0xB4;
+NxWheelShape_vt.setLateralTire = 0xB8;
+NxWheelShape_vt.setInverseWheelMass = 0xBC;
+NxWheelShape_vt.setWheelFlags = 0xC0;
+NxWheelShape_vt.getSuspension = 0xC4;
+NxWheelShape_vt.getLongitudinalTire = 0xC8;
+NxWheelShape_vt.getLateralTire = 0xCC;
+NxWheelShape_vt.getInverseWheelMass = 0xD0;
+NxWheelShape_vt.getWheelFlags = 0xD4;
+NxWheelShape_vt.setMotorTorque = 0xD8;
+NxWheelShape_vt.setBrakeTorque = 0xDC;
+NxWheelShape_vt.setSteerAngle = 0xE0;
+NxWheelShape_vt.getMotorTorque = 0xE4;
+NxWheelShape_vt.getBrakeTorque = 0xE8;
+NxWheelShape_vt.getSteerAngle = 0xEC;
+NxWheelShape_vt.setAxleSpeed = 0xF0;
+NxWheelShape_vt.getAxleSpeed = 0xF4;
+NxWheelShape_vt.getContact = 0xF8;
+NxWheelShape_vt.setUserWheelContactModify = 0xFC;
+NxWheelShape_vt.getUserWheelContactModify = 0x100;
