@@ -109,3 +109,19 @@ startup sequence.
   banner (`OpenUpsellNotification`) and advert (`ShowUpsell`) both wait on it. "Oak" is Borderlands 3.
 - The sliding message box: `GetMessagesOfTheDay` gathers `[MOTD]` lines of `WillowMenu.int` that apply (content to
   install, season pass, SHiFT rewards) and the news feed's; `ShowMOTD` and `HideMOTD` arm each other by timer.
+
+## The crossplay friends overlay
+
+`OnlineSubsystemSteamworks`'s `ShowOverlay...` functions (friends, invitations, player search, identity, recently met,
+blocked, welcome) and its crossplay and friend sync toggles open an overlay of the game's own, for the crossplay
+service Bifrost signs in to. It draws with D3DX from the pictures and fonts in `Binaries/Win32/MMOverlay`.
+
+- `CrossplayOverlay_SetDevice(device, width, height)`, __cdecl, takes over the caller's reference to the device. It
+  reads some 170 pictures from their files and makes 8 fonts, at the start and again after every device reset, whether
+  or not the overlay was ever opened. `CrossplayOverlay_ReleaseDevice` lets all of them go before the reset and expects
+  them to be there.
+- `0x01ACA1C4` is 1 once the pictures are loaded. Opening, drawing and input return at once while it is 0.
+  `0x01ACA1C8` is 1 while the overlay is open.
+- `CrossplayOverlay_Close` alone asks for neither and stops the game when the overlay was never set up; the script
+  `CloseOverlay` calls it.
+- The menus' Social entry needs every agreement signed, and the welcome page needs Spark initialized.

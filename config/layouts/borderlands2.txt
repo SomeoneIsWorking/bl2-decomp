@@ -106,6 +106,7 @@ OnlineSubsystemSteamworks.cachedProfile = 0x170; // the profile object read or w
 // A Matinee scene, from the properties' own offsets in a running game.
 struct Engine;
 Engine.gamePlayers = 0x48C; // size:0xC an array of LocalPlayer
+Engine.physXLevel = 0x540; // g_PhysXLevel as it was at the start
 
 struct LocalPlayer;
 LocalPlayer.actor = 0x40; // its PlayerController

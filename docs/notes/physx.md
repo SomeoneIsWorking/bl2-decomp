@@ -30,7 +30,7 @@ goes through the SDK allocator. A replacement must keep that export cheap.
 ## Initialisation (`FUN_00b1da80`)
 
 ```text
-clamp 0x01a9bc08 to 0..2                     // nonzero enables PhysX GPU; consistent with PhysXLevel, unconfirmed
+clamp 0x01a9bc08 to 0..2                     // nonzero enables PhysX GPU; g_PhysXLevel
 LoadLibraryW("PhysXLoader.dll")              // failure only logs
 cooking = NxGetCookingLib(0x02080400)        // null -> "drivers out of date" box, exit(1)
 desc    = { hwPageSize 0x10000, hwPageMax 0x100, hwConvexMax 0x800, cookerThreadMask 0,
@@ -150,6 +150,17 @@ one or two instructions, so the DLL names its interfaces:
 `python3 tools/re/nx_slots.py PhysXCore.dll --vtable 0x29b0b0` lists any vtable. Without `--vtable` it
 lists every table; those of the `Np` classes are the interfaces the exe sees: `NxActor`, the shapes, the joints,
 `NxCloth` `0x2a6000`, `NxSoftBody` `0x2a6f58`, `NxFluid` `0x2a82a8`, `NxFluidEmitter` `0x2a8760`.
+
+## The level
+
+The setting (`g_PhysXLevel`, clamped to 0..2) is copied into the engine object once, at the start (`Engine.physXLevel`),
+and everything reads the copy, the script's `Engine.GetPhysXLevel` too: hence the video page's "Restart Required" for
+this row alone. What asks at the moment something is made: effects with a version for each level, vehicles' and pawns'
+force fields, `EmitterPool.PostBeginPlay` (once a level), which makes the components that draw fluids only above 0.
+
+Two things are settled for a whole level by the choice at its start: those components, and `PhysX_CreateScene`, which gives
+the scene its compartment for fluids (and its flag at `+0x7C`, asked for before any fluid is made) only above 0. The
+sublevels named `_Px`, the cloth props among them, load and unload as the level changes: every streaming update asks.
 
 ## Effects on High
 
