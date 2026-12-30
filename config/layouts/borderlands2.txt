@@ -397,6 +397,7 @@ MoviePlayer.inWorld = 0x98; // size:0xC the same for those drawn into a texture
 
 struct OpenMovie;
 OpenMovie.visible = 0x44;
+OpenMovie.takesFocus = 0x50; // clear for a line of text over the game, the online messages' and the chat's until it is typed in
 OpenMovie.takesInput = 0x54; // set for a menu, a dialog and the like, clear for the HUD
 OpenMovie.object = 0x5C; // its GFxMoviePlayer
 
