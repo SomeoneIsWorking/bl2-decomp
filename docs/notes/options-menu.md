@@ -48,6 +48,10 @@ Option 7, `Fullscreen`: 0 full screen, 1 windowed, 2 windowed full screen, from 
 
 At start `ResX=`, `ResY=`, `WINDOWED`, `FULLSCREEN` and `WINDOWEDFULLSCREEN` on the command line replace the saved values.
 
+Before the size changes (`Viewport_Update`), and once more as the drawing thread stops for it (`RenderingThread_Stop`), the game waits
+until every texture on order has come (`Streaming_WaitForAll`): after a level load that is about a gigabyte. The streamed textures are in
+Direct3D's managed pool, which a device reset leaves alone.
+
 ## The controller page's customise mode
 
 `WillowScrollingListDataProviderGamepadOptions.Populate` puts the cursor on row 7 while buttons are being swapped. Counted
