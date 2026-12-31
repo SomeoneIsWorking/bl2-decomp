@@ -73,3 +73,19 @@ Read and tried 2026-12-30, with two worlds held at once.
 - A map load flushes the audio device, which gives the sound components of the scene it is told, or of all, back to a shared pool.
 - `UObject_RunFunction` reads and writes `UFunction.parametersSize` bytes at the caller's parameters, results and optional ones included.
 - It returns without running a function that has a `UFunction.nativeIndex` (`Actor.Trace`, `Actor.FastTrace`), leaving the results as they were.
+- What runs by the behavior graphs is kept by each world's `BehaviorKernel` (at 0xC0 of the `WillowGlobals` at 0x144 of the world), which
+  numbers it from 0. The graphs are shared content, and their `BehaviorSequenceEnableByMission` and like objects keep a list of (number,
+  sequence) at 0x3C, with the generation it is from at 0x40: a list of an older generation is emptied when next added to, and every
+  new kernel starts a generation (`BehaviorKernel_Start`). With two worlds the older one's entries are gone as the second is made, and
+  the numbers of either mean something else in the other. `MissionTracker.InitializeWorldMissionState` goes through the lists.
+
+## What a host sends its guests
+
+Read and tried 2026-12-31, two copies on one PC.
+
+- `WillowGameInfo.InitiateTravel` asks `CheckMapChangeConditions` first: nobody travels while any other player has a menu open, is down, saves, duels or
+  is in the lobby. The one who asks is left out of the first of these.
+- A guest is sent the actors of a level only while the name of its world's package, as it told at 0x4FE4 of the connection, is that of the host's.
+  Renaming the host's package cuts the guest off from everything new.
+- Every package loaded is told to every net driver there is (`NetDriver_PackageLoaded`), and by those to their guests, who load it too. Content
+  is stored in the levels that use it: a package told with a level as its file (`Package.inside`) has the guest load that whole level.

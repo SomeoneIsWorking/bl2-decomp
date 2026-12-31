@@ -118,7 +118,50 @@ Engine.physXLevel = 0x540; // g_PhysXLevel as it was at the start
 struct World;
 World.levels = 0x44; // size:0xC an array of Level: the persistent one, then those streamed in
 World.persistentLevel = 0x50;
+World.netDriver = 0xDC; // a NetDriver, once the region is open to the network
+World.peerNetDriver = 0x128;
+World.port = 0xF8; // of its address (a Url at 0xE0): where it listens once it is opened to the network
+World.secondPeerNetDriver = 0x12C;
 World.navMeshes = 0x140; // its NavMeshWorld, made when first asked for
+
+// What runs in a world by the behavior graphs; at 0xC0 of its WillowGlobals, which are at 0x144 of the world. Graphs refer to
+// an entry by its number, and are shared by all worlds.
+struct BehaviorKernel;
+BehaviorKernel.entries = 0x3C; // size:0x1C
+
+struct BehaviorKernelEntries;
+BehaviorKernelEntries.used = 0x0;
+BehaviorKernelEntries.next = 0x4; // the number the next entry gets while none is free
+BehaviorKernelEntries.room = 0x8;
+BehaviorKernelEntries.free = 0xC; // the first of the freed ones, -1 without one
+BehaviorKernelEntries.blocks = 0x10; // size:0xC an array of blocks, each with a bit for every used entry first
+
+struct NetDriver;
+NetDriver.guests = 0x44; // size:0xC an array of the connections of those who joined
+NetDriver.packages = 0x58; // the PackageMap its guests begin with
+NetDriver.packageNotify = 0x40; // what NetDriver_PackageLoaded and its like get as `this`
+NetDriver.host = 0x50; // the connection to whoever this copy joined, 0 for a host
+
+struct NetConnection;
+NetConnection.actor = 0x40; // the PlayerController of who joined, once they are in the game; that one's Player is the connection
+NetConnection.requestedUrl = 0x100; // size:0xC the text of the address they joined at, with its options
+NetConnection.clientWorld = 0x4FE4; // size:0x8 the name of the package of the world they are in; they get actors only while it is the current world's
+struct NetConnectionMethods;
+NetConnectionMethods.remoteAddress = 0x14C; // (where to put the text, whether with the port)
+
+struct PackageMap;
+PackageMap.entries = 0x3C; // size:0xC an array of what both sides have loaded, 0x48 bytes each: the name (0x0), the Package (0x8)
+struct PackageMapMethods;
+PackageMapMethods.compute = 0x158; // (): numbers what is in it
+
+// An address the engine is asked to go to, passed by value.
+struct Url;
+Url.host = 0xC; // size:0xC text
+Url.options = 0x28; // size:0xC an array of texts, "name=value"
+
+struct Package;
+Package.inside = 0x8C; // size:0x8 the name of the file its objects were last read from when that is another package, often a level: content is stored in each
+Package.flags = 0xDC; // 0x20000 holds a level
 
 struct NavMeshWorld;
 NavMeshWorld.active = 0x40; // a map of every NavMesh there is
