@@ -461,6 +461,13 @@ SkeletalMesh.clothFlags = 0x25C; // bit 0: it tears
 // The game's window on its viewport, and what it asks of it, as vtable slots (WillowGameViewportClient_IsWidescreen).
 struct GameViewportClient;
 GameViewportClient.viewport = 0x44;
+// How far a mission is, in a MissionTracker.
+struct MissionData;
+MissionData.mission = 0x0;
+MissionData.status = 0x4; // size:0x1 0 not started, 1 active, 2 required objectives done, 3 to be turned in, 4 complete, 5 failed
+MissionData.progress = 0x8; // size:0xC a count for each objective
+MissionData.objectives = 0x14; // the set of them that is active
+
 // What the viewport client draws text and tiles with; its script class is Canvas.
 struct Canvas;
 Canvas.sizeX = 0x68; // of what is drawn on, in pixels
