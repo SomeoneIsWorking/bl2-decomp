@@ -430,4 +430,5 @@ NavMeshMap_Remove = 0x008D0720; // type:func (where the mesh's address is)
 NavMesh_BeginDestroy = 0x008D61D0; // type:func takes it out of g_World's NavMeshWorld
 NetPendingLevel_Construct = 0x00D2E490; // type:func (an Url): the engine sets out to join a host, and tells them this address
 World_WelcomePlayer = 0x00AD0330; // type:func (NetConnection): tells whoever joins which package the world is in, and notes it as NetConnection.clientWorld
+World_StartListening = 0x0117FFC0; // type:func (): the current world listens at the port of its Url, unless it has a net driver; not 0 when it does. EnableListenServer only opens again what a world listened with before
 PackageMap_RemovePackage = 0x004717F0; // type:func (Package, whether it goes altogether)
