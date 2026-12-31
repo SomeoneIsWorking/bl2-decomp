@@ -461,6 +461,11 @@ SkeletalMesh.clothFlags = 0x25C; // bit 0: it tears
 // The game's window on its viewport, and what it asks of it, as vtable slots (WillowGameViewportClient_IsWidescreen).
 struct GameViewportClient;
 GameViewportClient.viewport = 0x44;
+// What the viewport client draws text and tiles with; its script class is Canvas.
+struct Canvas;
+Canvas.sizeX = 0x68; // of what is drawn on, in pixels
+Canvas.sizeY = 0x6C;
+
 struct ViewportMethods;
 ViewportMethods.getSizeX = 0x8;
 ViewportMethods.getSizeY = 0xC;
