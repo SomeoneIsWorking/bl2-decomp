@@ -47,3 +47,28 @@ in the PC version.
 
 The status menu opens in its player's own half; the pause menu, the main menu and dialogs span the screen, with P1 and P2
 in their prompts.
+
+The display in play has a layout of its own for each split. Each tick `WillowHUDGFxMovie_UpdateCachedViewportInfo` asks the viewport
+client for the split and says whether it changed since; the main frame is then set anew by `HudMovie.split`, after
+`WillowHUDGFxMovie_UpdateSplitRegion` has worked out the part of the screen for it. The layout for two side by side fits a
+picture of 960x1080 that way, which the wide and the narrow layout are cut off in.
+
+## What belongs to the one current world
+
+Read and tried 2026-12-30, with two worlds held at once.
+
+- All movies tick together, after the worlds (`GFxEngine_Tick`), and are drawn once per frame: `GFxEngine_DrawMovies` returns at once while
+  the viewport client says that more is to be drawn. A movie's scripts ask the current world who is around, in `GFxMoviePlayer_Tick` and
+  as it starts, advances and is set up.
+- `WillowGameEngine_eventPauseForLevelLoad` pauses the current world twice for a journey: before it, and as the map is about to be committed.
+- A path mesh enters the current world's list when it is made (`NavMeshWorld_Add`) and leaves the current world's when it is destroyed
+  (`NavMesh_BeginDestroy`), not the list of the world it is in.
+- Level streaming (`World_UpdateLevelStreaming`) looks at the players of the engine's whole list, not at those in its world.
+- What refers to a level that goes is cleared by the collector only for objects marked as being destroyed; streaming marks them so,
+  a change of map does not need to, as nothing else stays.
+- It also takes the levels out of a world without a player's controller, and a world being taken down then puts them back.
+- A movie keeps its player as a place in the engine's list (`GFxMoviePlayer.owner`), so it is another's when the list is shortened.
+- Each world has a `WillowWorldSoundManager` with a sound component for its music; the states that steer the music
+  (`AkAudioDevice_SetState`) are the whole sound engine's.
+- A map load flushes the audio device, which gives the sound components of the scene it is told, or of all, back to a shared pool.
+- `UObject_RunFunction` reads and writes `UFunction.parametersSize` bytes at the caller's parameters, results and optional ones included.
