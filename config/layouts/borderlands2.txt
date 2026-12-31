@@ -13,7 +13,13 @@ UObjectMethods.isPendingKill = 0x3C;
 UObjectMethods.addReferencedObjects = 0x108; // (ReferenceList): what no token tells
 
 struct UClass;
+UClass.interfaces = 0x1A4; // size:0xC an array of ClassInterface, the class's own and not its superclasses
 UClass.referenceTokens = 0x1C0; // size:0xC an array: where its objects hold references (docs/notes/garbage.md)
+
+struct ClassInterface;
+ClassInterface.type = 0x0; // the interface's UClass
+ClassInterface.property = 0x4; // its offset is where an object holds the interface: script passes both addresses
+ClassInterface.size = 0x8;
 
 struct Component;
 Component.owner = 0x40;
@@ -41,6 +47,7 @@ UBoolProperty.mask = 0x80; // its bit in the word at UProperty.offset
 
 struct UFunction;
 UFunction.flags = 0x8C; // 0x400 for a native one, whose caller leaves the parameters in its own code
+UFunction.nativeIndex = 0x90; // size:0x2 the number script code calls it by, 0 for most
 UFunction.parametersSize = 0x9E; // size:0x2
 UFunction.code = 0xA8; // what the engine calls for a native one: (the caller's ScriptFrame, result)
 

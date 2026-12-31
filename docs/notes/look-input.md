@@ -69,3 +69,13 @@ changes are pairs of names, the key an action has by default and the one it has 
 `CurrentTouchedPickupable` what it would pick up, `ReviveTarget` a friend who is down; all are none otherwise. A gamepad has one button
 for use and reload; the keyboard's R only reloads. `WillowPlayerPawn.MyActionSkill` is set only while the skill runs; the level is
 `PlayerReplicationInfo.ExpLevel`.
+
+## What is picked up without the button
+
+An item whose definition has `bAutomaticallyPickup` is taken when the player touches it, within `Globals.PlayerInteractionDistance` (350): ammo,
+health and money (`Pickups.AmmoDrop_*`, `A_Item.BuffDrink_Healing*`, `A_Item.Currency*`), and not Eridium, shield boosters, gear or mission items.
+A box makes its contents when it is opened: `WillowPickup` actors whose `Base` is the box and whose collision is off, so nobody touches them
+and they wait for the button. `WillowGlobals.PickupList` has every pickup of a region. `ServerPickupSpecific(pickup)` takes one. Holding the
+button also takes what can be taken in bulk within `Globals.PickupRadius` (400) of it. `Inventory.CanBeUsedBy(pawn)` says whether there is room for
+it, by the definition's `OnUseConstraints`: for ammo its `Ammo_*_IsFilled` is 0 or there are two players or more, each of whom gets a share, so in
+co-op ammo is taken with everyone full. A box's collision is closed on every side when its lid is open: `FastTrace` to what lies in it fails, and `Trace` answers the box.

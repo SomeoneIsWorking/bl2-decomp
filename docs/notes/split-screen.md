@@ -72,3 +72,4 @@ Read and tried 2026-12-30, with two worlds held at once.
   (`AkAudioDevice_SetState`) are the whole sound engine's.
 - A map load flushes the audio device, which gives the sound components of the scene it is told, or of all, back to a shared pool.
 - `UObject_RunFunction` reads and writes `UFunction.parametersSize` bytes at the caller's parameters, results and optional ones included.
+- It returns without running a function that has a `UFunction.nativeIndex` (`Actor.Trace`, `Actor.FastTrace`), leaving the results as they were.
